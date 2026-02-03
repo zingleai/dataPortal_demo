@@ -8,8 +8,9 @@ RUN pip install --no-cache-dir -r /tmp/requirements.txt
 # Copy dbt project (Astronomer only copies dags/, include/, plugins/ by default)
 COPY dbt/ /usr/local/airflow/dbt/
 
-# Ensure astro user can write to target/ and logs/ (dbt creates these at runtime)
+# Ensure astro user can write to target/, logs/, and profiles.yml
 USER root
 RUN mkdir -p /usr/local/airflow/dbt/jaffle_shop/target /usr/local/airflow/dbt/jaffle_shop/logs \
-    && chown -R astro:astro /usr/local/airflow/dbt
+    && chown -R astro:astro /usr/local/airflow/dbt \
+    && chmod -R 775 /usr/local/airflow/dbt
 USER astro

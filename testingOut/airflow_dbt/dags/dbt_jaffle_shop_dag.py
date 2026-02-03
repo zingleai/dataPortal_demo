@@ -26,7 +26,7 @@ DBT_PROFILES_DIR = "/usr/local/airflow/dbt"
 
 
 def generate_dbt_profiles(**context):
-    """Generate dbt profiles.yml from Airflow Snowflake connection."""
+    """Generate dbt profiles.yml from Airflow Snowflake connection or environment variables."""
     import os
 
     profiles_content = """jaffle_shop:
@@ -58,7 +58,7 @@ def generate_dbt_profiles(**context):
             or os.environ.get("SNOWFLAKE_PASSWORD", "REPLACE_WITH_STRONG_PASSWORD")
         )
 
-        account = conn.host or extra.get("account", os.environ.get("SNOWFLAKE_ACCOUNT", "KT95190.ap-south-1"))
+        account = conn.host or extra.get("account", os.environ.get("SNOWFLAKE_ACCOUNT", "KT95190.ap-south-1.aws"))
         user = conn.login or extra.get("user", os.environ.get("SNOWFLAKE_USER", "DBT_USER"))
         role = extra.get("role", os.environ.get("SNOWFLAKE_ROLE", "DBT_ROLE"))
         warehouse = extra.get("warehouse", os.environ.get("SNOWFLAKE_WAREHOUSE", "DBT_WH"))
@@ -66,10 +66,10 @@ def generate_dbt_profiles(**context):
         schema = conn.schema or extra.get("schema", os.environ.get("SNOWFLAKE_SCHEMA", "STAGING"))
 
     except Exception:
-        # Fallback to defaults
-        account = os.environ.get("SNOWFLAKE_ACCOUNT", "KT95190.ap-south-1")
+        # Fallback to environment variables
+        account = os.environ.get("SNOWFLAKE_ACCOUNT", "KT95190.ap-south-1.aws")
         user = os.environ.get("SNOWFLAKE_USER", "DBT_USER")
-        password = os.environ.get("SNOWFLAKE_PASSWORD", "REPLACE_WITH_STRONG_PASSWORD")
+        password = os.environ.get("SNOWFLAKE_PASSWORD", "DbtUser#2026!Secure")
         role = os.environ.get("SNOWFLAKE_ROLE", "DBT_ROLE")
         warehouse = os.environ.get("SNOWFLAKE_WAREHOUSE", "DBT_WH")
         database = os.environ.get("SNOWFLAKE_DATABASE", "ANALYTICS")
@@ -92,6 +92,7 @@ def generate_dbt_profiles(**context):
     with open(profiles_path, "w") as f:
         f.write(content)
 
+    print(f"Generated dbt profiles.yml at: {profiles_path}")
     return profiles_path
 
 

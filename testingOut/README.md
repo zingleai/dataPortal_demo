@@ -39,28 +39,47 @@ dbt run
 dbt test
 ```
 
-## 2. Airflow + dbt (Astronomer)
+## 2. Airflow + dbt (Docker Compose)
 
 ### Prerequisites
 
-- Install [Astronomer CLI](https://docs.astronomer.io/astro/cli/install-cli)
-- Docker Desktop
-- Snowflake account
+- Docker and Docker Compose installed
+- Snowflake account with credentials
+- Ports 80 and 443 open (for production deployment)
 
-### Setup
+### Setup and Run
 
 ```bash
 cd airflow_dbt
 
-# Initialize (if not already done)
-# astro dev init --name airflow_dbt
+# Set Airflow UID (required for Linux)
+export AIRFLOW_UID=50000
 
-# Start Airflow locally
-astro dev start
+# Start Airflow with Docker Compose
+sudo docker-compose up -d --build
+
+# Check status
+sudo docker-compose ps
+
+# View logs
+sudo docker-compose logs -f airflow-webserver
 ```
 
-- Airflow UI: http://localhost:8080
-- Default login: `admin` / `admin` (Astronomer prints it)
+### Access Airflow
+
+- **Local Development**: http://localhost:8080 (if bound to 0.0.0.0)
+- **Production**: https://airflow.portal.getzingle.com
+- **Default login**: `airflow` / `airflow`
+
+### Stop Airflow
+
+```bash
+cd airflow_dbt
+sudo docker-compose down
+
+# To remove volumes (database data)
+sudo docker-compose down -v
+```
 
 ### Snowflake Connection
 
@@ -87,23 +106,49 @@ Add Snowflake connection in Airflow UI:
 
 The DAG runs:
 
-1. **generate_dbt_profiles** – creates `profiles.yml` from Airflow Snowflake connection
-2. **dbt_deps** – `dbt deps`
-3. **dbt_run** – `dbt run`
-4. **dbt_test** – `dbt test`
+1. **generate_dbt_profiles** – creates `profiles.yml` from environment variables or Airflow Snowflake connection
+2. **dbt_seed** – `dbt seed` (loads seed data)
+3. **dbt_run** – `dbt run` (runs dbt models)
+4. **dbt_test** – `dbt test` (runs dbt tests)
 
-Trigger manually from the Airflow UI or set a schedule in the DAG.
+**To run the DAG:**
+1. Open Airflow UI at https://airflow.portal.getzingle.com
+2. Find the `dbt_jaffle_shop` DAG
+3. Unpause it if needed (toggle switch on the left)
+4. Click the "Play" button to trigger it manually
+5. Monitor the task execution in the Graph or Tree view
 
-### Environment Variables (alternative to connection)
+**Note**: The DAG uses environment variables from `docker-compose.yml` for Snowflake credentials. No Airflow connection setup is required.
 
-If you prefer env vars instead of Airflow connection:
+### Environment Variables
 
-- `SNOWFLAKE_ACCOUNT`
-- `SNOWFLAKE_USER`
-- `SNOWFLAKE_PASSWORD`
-- `SNOWFLAKE_ROLE`
-- `SNOWFLAKE_WAREHOUSE`
-- `SNOWFLAKE_DATABASE`
-- `SNOWFLAKE_SCHEMA`
+Snowflake credentials are configured in `docker-compose.yml` as environment variables:
 
-Add these to `.env` in `airflow_dbt/` or your deployment config.
+- `SNOWFLAKE_ACCOUNT`: Snowflake account identifier
+- `SNOWFLAKE_USER`: Snowflake username
+- `SNOWFLAKE_PASSWORD`: Snowflake password
+- `SNOWFLAKE_ROLE`: Snowflake role
+- `SNOWFLAKE_WAREHOUSE`: Snowflake warehouse
+- `SNOWFLAKE_DATABASE`: Snowflake database
+- `SNOWFLAKE_SCHEMA`: Snowflake schema
+
+These are automatically used by the `generate_dbt_profiles` task to create the dbt `profiles.yml` file.
+
+### Production Deployment
+
+The setup includes:
+- **Nginx reverse proxy** configured for `airflow.portal.getzingle.com`
+- **HTTPS/SSL** with Let's Encrypt certificate (auto-renewal enabled)
+- **Airflow bound to localhost** (127.0.0.1:8080) for security
+- **Proper proxy headers** for Airflow to work behind HTTPS
+
+To update the deployment:
+```bash
+cd airflow_dbt
+sudo docker-compose restart
+```
+
+To view logs:
+```bash
+sudo docker-compose logs -f
+```
