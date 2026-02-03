@@ -23,7 +23,7 @@ airflow_dbt/dbt/jaffle_shop/
 
 ### File Locations on Your System
 
-**Full path**: `/home/ubuntu/dataPortal_demo/testingOut/airflow_dbt/dbt/jaffle_shop/`
+**Full path**: `/home/ubuntu/dataPortal_demo/demoDBTProject/airflow_dbt/dbt/jaffle_shop/`
 
 **Common files to edit:**
 - Models: `dbt/jaffle_shop/models/*.sql`
@@ -137,7 +137,7 @@ The `target/` directory contains compiled SQL and should **not** be edited:
 ### Step 1: Edit the SQL File
 
 ```bash
-cd /home/ubuntu/dataPortal_demo/testingOut/airflow_dbt
+cd /home/ubuntu/dataPortal_demo/demoDBTProject/airflow_dbt
 vim dbt/jaffle_shop/models/customers.sql
 ```
 
@@ -165,7 +165,7 @@ sudo docker exec airflow_dbt_airflow-scheduler_1 \
 You can test dbt changes locally before running in Airflow:
 
 ```bash
-cd /home/ubuntu/dataPortal_demo/testingOut/jaffle_shop
+cd /home/ubuntu/dataPortal_demo/demoDBTProject/jaffle_shop
 
 # Install dbt-snowflake
 pip install dbt-snowflake

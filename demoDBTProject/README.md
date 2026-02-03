@@ -1,11 +1,11 @@
-# testingOut - dbt Jaffle Shop + Airflow
+# demoDBTProject - dbt Jaffle Shop + Airflow
 
 This folder contains a sample dbt project (jaffle_shop) integrated with Astronomer Airflow.
 
 ## Structure
 
 ```
-testingOut/
+demoDBTProject/
 ├── jaffle_shop/           # Standalone dbt project (cloned from dbt-labs/jaffle_shop)
 ├── profiles.yml           # dbt profiles for local development
 ├── airflow_dbt/           # Astronomer Airflow project with dbt

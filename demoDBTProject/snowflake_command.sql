@@ -1,4 +1,4 @@
-In @testingOut folder, can you create a sample dbt project, code models and seed data.
+In @demoDBTProject folder, can you create a sample dbt project, code models and seed data.
 Use git clone https://github.com/dbt-labs/jaffle_shop.git
 cd jaffle_shop
 
@@ -31,7 +31,7 @@ jaffle_shop:
 
 
 install dbt snowflake python library as well.
-Use only @testingOut folder
+Use only @demoDBTProject folder
 
 setup airflow:
 4.1 Install Astronomer CLI
