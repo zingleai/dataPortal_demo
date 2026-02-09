@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: marketing_customer_cohorts
+    description: Customer cohort retention analysis by first-order month
+
+  - name: marketing_segment_performance
+    description: Revenue and order metrics by customer segment and spend tier
+
+  - name: marketing_geo_performance
+    description: Geographic performance metrics for regional marketing targeting
+
+  - name: marketing_product_popularity
+    description: Product popularity rankings with star/niche classification
+
+  - name: marketing_promotion_effectiveness
+    description: Promotion effectiveness measured by orders and revenue during promo periods
+
+  - name: marketing_channel_attribution
+    description: Payment channel attribution analysis broken down by customer segment

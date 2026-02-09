@@ -24,3 +24,15 @@ models:
       materialized: table
       staging:
         materialized: view
+      intermediate:
+        materialized: view
+      marts:
+        materialized: table
+        core:
+          materialized: table
+        finance:
+          materialized: table
+        marketing:
+          materialized: table
+        operations:
+          materialized: table

@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: finance_daily_revenue
+    description: Daily revenue with day-over-day change tracking
+
+  - name: finance_monthly_summary
+    description: Monthly P&L summary with COGS, gross profit, and margin percentages
+
+  - name: finance_payment_mix
+    description: Payment method distribution and percentage of monthly revenue
+
+  - name: finance_product_margins
+    description: Product-level margin analysis with rating context
+
+  - name: finance_customer_revenue_bands
+    description: Customer distribution across revenue bands for financial planning

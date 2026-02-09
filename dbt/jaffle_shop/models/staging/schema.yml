@@ -2,6 +2,7 @@ version: 2
 
 models:
   - name: stg_customers
+    description: Staged customer data from raw_customers seed
     columns:
       - name: customer_id
         tests:
@@ -9,6 +10,7 @@ models:
           - not_null
 
   - name: stg_orders
+    description: Staged order data from raw_orders seed
     columns:
       - name: order_id
         tests:
@@ -20,6 +22,7 @@ models:
               values: ['placed', 'shipped', 'completed', 'return_pending', 'returned']
 
   - name: stg_payments
+    description: Staged payment data with amount converted from cents to dollars
     columns:
       - name: payment_id
         tests:
@@ -29,3 +32,55 @@ models:
         tests:
           - accepted_values:
               values: ['credit_card', 'coupon', 'bank_transfer', 'gift_card']
+
+  - name: stg_products
+    description: Staged product catalog with price in dollars
+    columns:
+      - name: product_id
+        tests:
+          - unique
+          - not_null
+      - name: product_category
+        tests:
+          - accepted_values:
+              values: ['Food', 'Beverage', 'Merchandise', 'Gift']
+
+  - name: stg_order_items
+    description: Staged order line items with calculated line totals
+    columns:
+      - name: order_item_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_addresses
+    description: Staged customer addresses with primary flag
+    columns:
+      - name: address_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_promotions
+    description: Staged promotions and discount codes
+    columns:
+      - name: promotion_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_reviews
+    description: Staged product reviews with ratings
+    columns:
+      - name: review_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_supply_costs
+    description: Staged product supply costs for margin calculations
+    columns:
+      - name: supply_cost_id
+        tests:
+          - unique
+          - not_null

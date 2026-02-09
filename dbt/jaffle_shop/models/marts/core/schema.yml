@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: Core customer dimension with segments, RFM scores, addresses, and lifetime metrics
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_products
+    description: Core product dimension with reviews, margins, and rating tiers
+    columns:
+      - name: product_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_dates
+    description: Date dimension derived from order dates with day/week/month/quarter attributes
+    columns:
+      - name: date_day
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_orders
+    description: Core order fact table with payment breakdowns and size buckets
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_order_items
+    description: Order line-item fact table with costs and profit per line
+    columns:
+      - name: order_item_id
+        tests:
+          - unique
+          - not_null

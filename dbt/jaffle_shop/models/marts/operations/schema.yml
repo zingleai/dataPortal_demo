@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: ops_order_fulfillment
+    description: Order fulfillment status tracking by date and status
+
+  - name: ops_return_analysis
+    description: Detailed return analysis with customer segment breakdown
+
+  - name: ops_inventory_velocity
+    description: Product demand velocity tiers (fast/medium/slow moving)
+
+  - name: ops_category_mix
+    description: Category revenue and volume share analysis by month
+
+  - name: ops_customer_lifetime_value
+    description: Customer LTV estimation based on order frequency and average value
+
+  - name: ops_daily_kpi_dashboard
+    description: Daily KPI dashboard with running totals and 7-day moving averages

@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: int_order_items_with_products
+    description: Order items enriched with product name and category
+
+  - name: int_order_totals
+    description: Order-level aggregates from line items (total items, quantity, subtotal)
+
+  - name: int_order_payments_pivoted
+    description: Payments pivoted by method per order with totals
+
+  - name: int_orders_enriched
+    description: Orders combined with item totals, payment breakdowns, and status flags
+
+  - name: int_customer_order_history
+    description: Per-customer lifetime order metrics (first/last order, spend, counts)
+
+  - name: int_customer_addresses
+    description: Primary shipping address per customer
+
+  - name: int_product_order_summary
+    description: Product-level sales metrics (units sold, revenue, unique customers)
+
+  - name: int_product_reviews_agg
+    description: Aggregated review metrics per product (avg rating, counts)
+
+  - name: int_product_profitability
+    description: Product margin analysis combining price, cost, and sales volume
+
+  - name: int_customer_segments
+    description: Customer segmentation by spend tier and behavior
+
+  - name: int_daily_orders
+    description: Daily order aggregation with revenue and customer counts
+
+  - name: int_monthly_orders
+    description: Monthly rollup of order metrics with return rates
+
+  - name: int_payment_method_analysis
+    description: Payment method performance by month
+
+  - name: int_category_performance
+    description: Product category performance metrics by month
+
+  - name: int_customer_rfm
+    description: RFM (Recency, Frequency, Monetary) scoring for customers
+
+  - name: int_state_demographics
+    description: Customer demographics and order metrics by geographic state
+
+  - name: int_repeat_customers
+    description: Repeat vs one-time customer classification with loyalty tiers
