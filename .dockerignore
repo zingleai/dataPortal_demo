@@ -1,6 +1,8 @@
-.github
+astro
+.git
+.env
+airflow_settings.yaml
+logs/
 .venv
-build
-airflow/dags
-k8s
-airflow/plugins
+airflow.db
+airflow.cfg

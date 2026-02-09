@@ -1,0 +1,75 @@
+[2026-02-09T05:39:33.349+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-02-09T05:39:33.390+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: cosmos_dbt_jaffle_shop.raw_payments_seed manual__2026-02-09T05:39:32.013400+00:00 [queued]>
+[2026-02-09T05:39:33.431+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: cosmos_dbt_jaffle_shop.raw_payments_seed manual__2026-02-09T05:39:32.013400+00:00 [queued]>
+[2026-02-09T05:39:33.431+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2026-02-09T05:39:33.471+0000] {taskinstance.py:2330} INFO - Executing <Task(DbtSeedLocalOperator): raw_payments_seed> on 2026-02-09 05:39:32.013400+00:00
+[2026-02-09T05:39:33.494+0000] {standard_task_runner.py:64} INFO - Started process 440 to run task
+[2026-02-09T05:39:33.508+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'cosmos_dbt_jaffle_shop', 'raw_payments_seed', 'manual__2026-02-09T05:39:32.013400+00:00', '--job-id', '22', '--raw', '--subdir', 'DAGS_FOLDER/cosmos_dbt_jaffle_shop.py', '--cfg-path', '/tmp/tmpmxuymz_z']
+[2026-02-09T05:39:33.512+0000] {standard_task_runner.py:91} INFO - Job 22: Subtask raw_payments_seed
+[2026-02-09T05:39:33.613+0000] {task_command.py:426} INFO - Running <TaskInstance: cosmos_dbt_jaffle_shop.raw_payments_seed manual__2026-02-09T05:39:32.013400+00:00 [running]> on host ddfb495cb442
+[2026-02-09T05:39:33.781+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='cosmos_dbt_jaffle_shop' AIRFLOW_CTX_TASK_ID='raw_payments_seed' AIRFLOW_CTX_EXECUTION_DATE='2026-02-09T05:39:32.013400+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-02-09T05:39:32.013400+00:00'
+[2026-02-09T05:39:33.791+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-02-09T05:39:38.253+0000] {local.py:262} INFO - dbtRunner is available. Using dbtRunner for invoking dbt.
+[2026-02-09T05:39:38.254+0000] {local.py:494} INFO - Cloning project to writable temp directory /tmp/tmp3dgzwfo5 from /usr/local/airflow/dbt/jaffle_shop
+[2026-02-09T05:39:38.255+0000] {local.py:514} INFO - Partial parse is enabled and the latest partial parse file is /usr/local/airflow/dbt/jaffle_shop/target/partial_parse.msgpack
+[2026-02-09T05:39:38.275+0000] {config.py:384} INFO - Profile caching is enable.
+[2026-02-09T05:39:38.296+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-02-09T05:39:38.319+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/cosmos/operators/base.py", line 318, in execute
+    self.build_and_run_cmd(context=context, cmd_flags=self.add_cmd_flags(), **kwargs)
+  File "/usr/local/lib/python3.11/site-packages/cosmos/operators/local.py", line 902, in build_and_run_cmd
+    result = self.run_command(
+             ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/cosmos/operators/local.py", line 666, in run_command
+    with self.profile_config.ensure_profile() as profile_values:
+  File "/usr/local/lib/python3.11/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/cosmos/config.py", line 385, in ensure_profile
+    cached_profile_path = self._get_profile_path(use_mock_values)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/cosmos/config.py", line 361, in _get_profile_path
+    current_profile_version = self.profile_mapping.version(self.profile_name, self.target_name, use_mock_values)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/cosmos/profiles/base.py", line 102, in version
+    profile = self.profile
+              ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/cosmos/profiles/snowflake/user_pass.py", line 79, in profile
+    profile_vars = super().profile
+                   ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/cosmos/profiles/snowflake/base.py", line 18, in profile
+    **self.mapped_params,
+      ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/cosmos/profiles/base.py", line 322, in mapped_params
+    mapped_params[dbt_field] = self.get_dbt_value(dbt_field)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/cosmos/profiles/base.py", line 299, in get_dbt_value
+    value = self._get_airflow_conn_field(airflow_field)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/cosmos/profiles/base.py", line 272, in _get_airflow_conn_field
+    value = self.conn.extra_dejson.get(airflow_field)
+            ^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/cosmos/profiles/snowflake/user_pass.py", line 65, in conn
+    conn = super().conn
+           ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/cosmos/profiles/base.py", line 150, in conn
+    conn = BaseHook.get_connection(self.conn_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/airflow/hooks/base.py", line 83, in get_connection
+    conn = Connection.get_connection_from_secrets(conn_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/airflow/models/connection.py", line 519, in get_connection_from_secrets
+    raise AirflowNotFoundException(f"The conn_id `{conn_id}` isn't defined")
+airflow.exceptions.AirflowNotFoundException: The conn_id `snowflake_default` isn't defined
+[2026-02-09T05:39:38.333+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=cosmos_dbt_jaffle_shop, task_id=raw_payments_seed, run_id=manual__2026-02-09T05:39:32.013400+00:00, execution_date=20260209T053932, start_date=20260209T053933, end_date=20260209T053938
+[2026-02-09T05:39:38.361+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 22 for task raw_payments_seed (The conn_id `snowflake_default` isn't defined; 440)
+[2026-02-09T05:39:38.447+0000] {local_task_job_runner.py:245} INFO - Task exited with return code 1
+[2026-02-09T05:39:38.531+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-02-09T05:39:38.542+0000] {local_task_job_runner.py:224} INFO - ::endgroup::

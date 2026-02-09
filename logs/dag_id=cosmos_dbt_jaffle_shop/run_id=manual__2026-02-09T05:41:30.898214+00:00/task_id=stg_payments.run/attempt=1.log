@@ -1,0 +1,118 @@
+[2026-02-09T05:41:56.938+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-02-09T05:41:56.967+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: cosmos_dbt_jaffle_shop.stg_payments.run manual__2026-02-09T05:41:30.898214+00:00 [queued]>
+[2026-02-09T05:41:56.981+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: cosmos_dbt_jaffle_shop.stg_payments.run manual__2026-02-09T05:41:30.898214+00:00 [queued]>
+[2026-02-09T05:41:56.982+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2026-02-09T05:41:57.002+0000] {taskinstance.py:2330} INFO - Executing <Task(DbtRunLocalOperator): stg_payments.run> on 2026-02-09 05:41:30.898214+00:00
+[2026-02-09T05:41:57.023+0000] {standard_task_runner.py:64} INFO - Started process 656 to run task
+[2026-02-09T05:41:57.033+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'cosmos_dbt_jaffle_shop', 'stg_payments.run', 'manual__2026-02-09T05:41:30.898214+00:00', '--job-id', '27', '--raw', '--subdir', 'DAGS_FOLDER/cosmos_dbt_jaffle_shop.py', '--cfg-path', '/tmp/tmpos45vryc']
+[2026-02-09T05:41:57.035+0000] {standard_task_runner.py:91} INFO - Job 27: Subtask stg_payments.run
+[2026-02-09T05:41:57.122+0000] {task_command.py:426} INFO - Running <TaskInstance: cosmos_dbt_jaffle_shop.stg_payments.run manual__2026-02-09T05:41:30.898214+00:00 [running]> on host ddfb495cb442
+[2026-02-09T05:41:57.266+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='cosmos_dbt_jaffle_shop' AIRFLOW_CTX_TASK_ID='stg_payments.run' AIRFLOW_CTX_EXECUTION_DATE='2026-02-09T05:41:30.898214+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-02-09T05:41:30.898214+00:00'
+[2026-02-09T05:41:57.272+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-02-09T05:42:01.650+0000] {local.py:262} INFO - dbtRunner is available. Using dbtRunner for invoking dbt.
+[2026-02-09T05:42:01.651+0000] {local.py:494} INFO - Cloning project to writable temp directory /tmp/tmppnbnif84 from /usr/local/airflow/dbt/jaffle_shop
+[2026-02-09T05:42:01.652+0000] {local.py:514} INFO - Partial parse is enabled and the latest partial parse file is /tmp/cosmos/cosmos_dbt_jaffle_shop/target/partial_parse.msgpack
+[2026-02-09T05:42:01.675+0000] {config.py:384} INFO - Profile caching is enable.
+[2026-02-09T05:42:01.706+0000] {base.py:84} INFO - Using connection ID 'snowflake_default' for task execution.
+[2026-02-09T05:42:01.716+0000] {crypto.py:82} WARNING - empty cryptography key - values will not be stored encrypted.
+[2026-02-09T05:42:01.721+0000] {config.py:364} INFO - Profile found in cache using profile: /tmp/cosmos/profile/1d3e01fe39c0dcd6ea46f2f2e833fb8ab862b3b5436e00ab2bdf823ec7aad301/profiles.yml.
+[2026-02-09T05:42:01.722+0000] {runner.py:75} INFO - Trying to run dbtRunner with:
+ ['run', '--select', 'stg_payments', '--project-dir', '/tmp/tmppnbnif84', '--profiles-dir', '/tmp/cosmos/profile/1d3e01fe39c0dcd6ea46f2f2e833fb8ab862b3b5436e00ab2bdf823ec7aad301', '--profile', 'jaffle_shop', '--target', 'dev', '--no-static-parser']
+ in /tmp/tmppnbnif84
+[2026-02-09T05:42:01.889+0000] {logging_mixin.py:188} INFO - 05:42:01  Running with dbt=1.11.3
+[2026-02-09T05:42:03.625+0000] {logging_mixin.py:188} INFO - 05:42:03  [WARNING][MissingPlusPrefixDeprecation]: Deprecated functionality
+Missing '+' prefix on `materialized` found at `jaffle_shop.staging.materialized`
+in file `/tmp/tmppnbnif84/dbt_project.yml`. Hierarchical config values without a
+'+' prefix are deprecated in dbt_project.yml.
+[2026-02-09T05:42:04.274+0000] {logging_mixin.py:188} INFO - 05:42:04  Registered adapter: snowflake=1.11.1
+[2026-02-09T05:42:06.420+0000] {logging_mixin.py:188} INFO - 05:42:06  Found 5 models, 3 seeds, 20 data tests, 522 macros
+[2026-02-09T05:42:06.431+0000] {logging_mixin.py:188} INFO - 05:42:06
+[2026-02-09T05:42:06.434+0000] {logging_mixin.py:188} INFO - 05:42:06  Concurrency: 1 threads (target='dev')
+[2026-02-09T05:42:06.435+0000] {logging_mixin.py:188} INFO - 05:42:06
+[2026-02-09T05:42:08.196+0000] {logging_mixin.py:188} INFO - 05:42:08  1 of 1 START sql view model STAGING.stg_payments ............................... [RUN]
+[2026-02-09T05:42:08.586+0000] {logging_mixin.py:188} INFO - 05:42:08  1 of 1 OK created sql view model STAGING.stg_payments .......................... [SUCCESS 1 in 0.39s]
+[2026-02-09T05:42:09.018+0000] {logging_mixin.py:188} INFO - 05:42:09
+[2026-02-09T05:42:09.020+0000] {logging_mixin.py:188} INFO - 05:42:09  Finished running 1 view model in 0 hours 0 minutes and 2.58 seconds (2.58s).
+[2026-02-09T05:42:09.115+0000] {logging_mixin.py:188} INFO - 05:42:09
+[2026-02-09T05:42:09.116+0000] {logging_mixin.py:188} INFO - 05:42:09  Completed successfully
+[2026-02-09T05:42:09.118+0000] {logging_mixin.py:188} INFO - 05:42:09
+[2026-02-09T05:42:09.119+0000] {logging_mixin.py:188} INFO - 05:42:09  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=1
+[2026-02-09T05:42:09.122+0000] {logging_mixin.py:188} INFO - 05:42:09  [WARNING][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- MissingPlusPrefixDeprecation: 2 occurrences
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+[2026-02-09T05:42:09.193+0000] {local.py:756} WARNING - 
+                    Airflow 3.0.0 Asset (Dataset) URIs validation rules changed and OpenLineage URIs (standard used by Cosmos) will no longer be valid.
+                    Therefore, if using Cosmos with Airflow 3, the Airflow Dataset URIs will be changed to <snowflake://KT95190.ap-south-1.aws/ANALYTICS/STAGING/stg_payments>.
+                    Previously, with Airflow 2.x, the URI was <snowflake://KT95190.ap-south-1.aws/ANALYTICS.STAGING.stg_payments>.
+                    If you want to use the Airflow 3 URI standard while still using Airflow 2, please, set:
+                        export AIRFLOW__COSMOS__USE_DATASET_AIRFLOW3_URI_STANDARD=1
+                    Remember to update any DAGs that are scheduled using this dataset.
+                    
+[2026-02-09T05:42:09.420+0000] {providers_manager.py:291} WARNING - Exception when importing '***.providers.google.assets.gcs.sanitize_uri' from 'apache-***-providers-google' package
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/airflow/providers_manager.py", line 322, in _correctness_check
+    imported_class = import_string(class_name)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/airflow/utils/module_loading.py", line 39, in import_string
+    module = import_module(module_path)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/usr/local/lib/python3.11/site-packages/airflow/providers/google/assets/gcs.py", line 22, in <module>
+    from airflow.providers.google.cloud.hooks.gcs import _parse_gcs_url
+  File "/usr/local/lib/python3.11/site-packages/airflow/providers/google/cloud/hooks/gcs.py", line 49, in <module>
+    from airflow.providers.google.common.hooks.base_google import (
+  File "/usr/local/lib/python3.11/site-packages/airflow/providers/google/common/hooks/base_google.py", line 53, in <module>
+    from airflow.providers.google.cloud.utils.credentials_provider import (
+  File "/usr/local/lib/python3.11/site-packages/airflow/providers/google/cloud/utils/credentials_provider.py", line 37, in <module>
+    from airflow.providers.google.cloud._internal_client.secret_manager_client import _SecretManagerClient
+  File "/usr/local/lib/python3.11/site-packages/airflow/providers/google/cloud/_internal_client/secret_manager_client.py", line 24, in <module>
+    from google.cloud.secretmanager_v1 import SecretManagerServiceClient
+  File "/usr/local/lib/python3.11/site-packages/google/cloud/secretmanager_v1/__init__.py", line 21, in <module>
+    from .services.secret_manager_service import (
+  File "/usr/local/lib/python3.11/site-packages/google/cloud/secretmanager_v1/services/secret_manager_service/__init__.py", line 16, in <module>
+    from .async_client import SecretManagerServiceAsyncClient
+  File "/usr/local/lib/python3.11/site-packages/google/cloud/secretmanager_v1/services/secret_manager_service/async_client.py", line 52, in <module>
+    from google.cloud.secretmanager_v1.services.secret_manager_service import pagers
+  File "/usr/local/lib/python3.11/site-packages/google/cloud/secretmanager_v1/services/secret_manager_service/pagers.py", line 27, in <module>
+    from google.cloud.secretmanager_v1.types import resources, service
+  File "/usr/local/lib/python3.11/site-packages/google/cloud/secretmanager_v1/types/__init__.py", line 16, in <module>
+    from .resources import (
+  File "/usr/local/lib/python3.11/site-packages/google/cloud/secretmanager_v1/types/resources.py", line 22, in <module>
+    import proto  # type: ignore
+    ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/proto/__init__.py", line 15, in <module>
+    from .enums import Enum
+  File "/usr/local/lib/python3.11/site-packages/proto/enums.py", line 19, in <module>
+    from proto import _file_info
+  File "/usr/local/lib/python3.11/site-packages/proto/_file_info.py", line 24, in <module>
+    from proto.marshal.rules.message import MessageRule
+  File "/usr/local/lib/python3.11/site-packages/proto/marshal/__init__.py", line 15, in <module>
+    from .marshal import Marshal
+  File "/usr/local/lib/python3.11/site-packages/proto/marshal/marshal.py", line 25, in <module>
+    from proto.marshal import compat
+  File "/usr/local/lib/python3.11/site-packages/proto/marshal/compat.py", line 43, in <module>
+    map_composite_types += (_message.MessageMapContainer,)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'google._upb._message' has no attribute 'MessageMapContainer'
+[2026-02-09T05:42:09.426+0000] {local.py:571} INFO - Inlets: []
+[2026-02-09T05:42:09.427+0000] {local.py:572} INFO - Outlets: [Dataset(uri='snowflake://KT95190.ap-south-1.aws/ANALYTICS.STAGING.stg_payments', extra=None)]
+[2026-02-09T05:42:09.427+0000] {local.py:820} INFO - Assigning inlets/outlets without DatasetAlias
+[2026-02-09T05:42:09.428+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-02-09T05:42:09.448+0000] {dag.py:3947} INFO - Setting next_dagrun for cosmos_dbt_jaffle_shop to None, run_after=None
+[2026-02-09T05:42:09.492+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-02-09T05:42:09.519+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=cosmos_dbt_jaffle_shop, task_id=stg_payments.run, run_id=manual__2026-02-09T05:41:30.898214+00:00, execution_date=20260209T054130, start_date=20260209T054156, end_date=20260209T054209
+[2026-02-09T05:42:09.573+0000] {local_task_job_runner.py:245} INFO - Task exited with return code 0
+[2026-02-09T05:42:09.603+0000] {taskinstance.py:3503} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-02-09T05:42:09.605+0000] {local_task_job_runner.py:224} INFO - ::endgroup::

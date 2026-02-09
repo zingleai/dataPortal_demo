@@ -1,0 +1,65 @@
+[2026-02-09T05:41:31.504+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-02-09T05:41:31.541+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: cosmos_dbt_jaffle_shop.raw_customers_seed manual__2026-02-09T05:41:30.898214+00:00 [queued]>
+[2026-02-09T05:41:31.556+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: cosmos_dbt_jaffle_shop.raw_customers_seed manual__2026-02-09T05:41:30.898214+00:00 [queued]>
+[2026-02-09T05:41:31.557+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2026-02-09T05:41:31.586+0000] {taskinstance.py:2330} INFO - Executing <Task(DbtSeedLocalOperator): raw_customers_seed> on 2026-02-09 05:41:30.898214+00:00
+[2026-02-09T05:41:31.607+0000] {standard_task_runner.py:64} INFO - Started process 585 to run task
+[2026-02-09T05:41:31.614+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'cosmos_dbt_jaffle_shop', 'raw_customers_seed', 'manual__2026-02-09T05:41:30.898214+00:00', '--job-id', '24', '--raw', '--subdir', 'DAGS_FOLDER/cosmos_dbt_jaffle_shop.py', '--cfg-path', '/tmp/tmpe6rwi3n9']
+[2026-02-09T05:41:31.617+0000] {standard_task_runner.py:91} INFO - Job 24: Subtask raw_customers_seed
+[2026-02-09T05:41:31.804+0000] {task_command.py:426} INFO - Running <TaskInstance: cosmos_dbt_jaffle_shop.raw_customers_seed manual__2026-02-09T05:41:30.898214+00:00 [running]> on host ddfb495cb442
+[2026-02-09T05:41:32.036+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='cosmos_dbt_jaffle_shop' AIRFLOW_CTX_TASK_ID='raw_customers_seed' AIRFLOW_CTX_EXECUTION_DATE='2026-02-09T05:41:30.898214+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-02-09T05:41:30.898214+00:00'
+[2026-02-09T05:41:32.042+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-02-09T05:41:37.142+0000] {local.py:262} INFO - dbtRunner is available. Using dbtRunner for invoking dbt.
+[2026-02-09T05:41:37.143+0000] {local.py:494} INFO - Cloning project to writable temp directory /tmp/tmpwdfdcpvt from /usr/local/airflow/dbt/jaffle_shop
+[2026-02-09T05:41:37.145+0000] {local.py:514} INFO - Partial parse is enabled and the latest partial parse file is /usr/local/airflow/dbt/jaffle_shop/target/partial_parse.msgpack
+[2026-02-09T05:41:37.164+0000] {config.py:384} INFO - Profile caching is enable.
+[2026-02-09T05:41:37.185+0000] {base.py:84} INFO - Using connection ID 'snowflake_default' for task execution.
+[2026-02-09T05:41:37.188+0000] {crypto.py:82} WARNING - empty cryptography key - values will not be stored encrypted.
+[2026-02-09T05:41:37.191+0000] {base.py:248} INFO - Using real values for profile jaffle_shop
+[2026-02-09T05:41:37.196+0000] {config.py:371} INFO - Profile not found in cache storing and using profile: /tmp/cosmos/profile/1d3e01fe39c0dcd6ea46f2f2e833fb8ab862b3b5436e00ab2bdf823ec7aad301/profiles.yml.
+[2026-02-09T05:41:37.198+0000] {runner.py:75} INFO - Trying to run dbtRunner with:
+ ['seed', '--select', 'raw_customers', '--project-dir', '/tmp/tmpwdfdcpvt', '--profiles-dir', '/tmp/cosmos/profile/1d3e01fe39c0dcd6ea46f2f2e833fb8ab862b3b5436e00ab2bdf823ec7aad301', '--profile', 'jaffle_shop', '--target', 'dev', '--no-static-parser']
+ in /tmp/tmpwdfdcpvt
+[2026-02-09T05:41:37.448+0000] {logging_mixin.py:188} INFO - 05:41:37  Running with dbt=1.11.3
+[2026-02-09T05:41:39.354+0000] {logging_mixin.py:188} INFO - 05:41:39  [WARNING][MissingPlusPrefixDeprecation]: Deprecated functionality
+Missing '+' prefix on `materialized` found at `jaffle_shop.staging.materialized`
+in file `/tmp/tmpwdfdcpvt/dbt_project.yml`. Hierarchical config values without a
+'+' prefix are deprecated in dbt_project.yml.
+[2026-02-09T05:41:39.956+0000] {logging_mixin.py:188} INFO - 05:41:39  Registered adapter: snowflake=1.11.1
+[2026-02-09T05:41:41.385+0000] {logging_mixin.py:188} INFO - 05:41:41  Unable to do partial parsing because config vars, config profile, or config target have changed
+[2026-02-09T05:41:41.387+0000] {logging_mixin.py:188} INFO - 05:41:41  Unable to do partial parsing because profile has changed
+[2026-02-09T05:41:46.960+0000] {logging_mixin.py:188} INFO - 05:41:46  [WARNING][MissingArgumentsPropertyInGenericTestDeprecation]: Deprecated
+functionality
+Found top-level arguments to test `relationships` defined on 'orders' in package
+'jaffle_shop' (models/schema.yml). Arguments to generic tests should be nested
+under the `arguments` property.
+[2026-02-09T05:41:48.433+0000] {logging_mixin.py:188} INFO - 05:41:48  Found 5 models, 3 seeds, 20 data tests, 522 macros
+[2026-02-09T05:41:48.446+0000] {logging_mixin.py:188} INFO - 05:41:48
+[2026-02-09T05:41:48.450+0000] {logging_mixin.py:188} INFO - 05:41:48  Concurrency: 1 threads (target='dev')
+[2026-02-09T05:41:48.451+0000] {logging_mixin.py:188} INFO - 05:41:48
+[2026-02-09T05:41:51.421+0000] {logging_mixin.py:188} INFO - 05:41:51  1 of 1 START seed file STAGING.raw_customers ................................... [RUN]
+[2026-02-09T05:41:54.635+0000] {logging_mixin.py:188} INFO - 05:41:54  1 of 1 OK loaded seed file STAGING.raw_customers ............................... [INSERT 100 in 3.21s]
+[2026-02-09T05:41:55.075+0000] {logging_mixin.py:188} INFO - 05:41:55
+[2026-02-09T05:41:55.079+0000] {logging_mixin.py:188} INFO - 05:41:55  Finished running 1 seed in 0 hours 0 minutes and 6.62 seconds (6.62s).
+[2026-02-09T05:41:55.217+0000] {logging_mixin.py:188} INFO - 05:41:55
+[2026-02-09T05:41:55.218+0000] {logging_mixin.py:188} INFO - 05:41:55  Completed successfully
+[2026-02-09T05:41:55.221+0000] {logging_mixin.py:188} INFO - 05:41:55
+[2026-02-09T05:41:55.224+0000] {logging_mixin.py:188} INFO - 05:41:55  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=1
+[2026-02-09T05:41:55.226+0000] {logging_mixin.py:188} INFO - 05:41:55  [WARNING][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- MissingPlusPrefixDeprecation: 2 occurrences
+- MissingArgumentsPropertyInGenericTestDeprecation: 4 occurrences
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+[2026-02-09T05:41:55.321+0000] {local.py:571} INFO - Inlets: []
+[2026-02-09T05:41:55.321+0000] {local.py:572} INFO - Outlets: []
+[2026-02-09T05:41:55.321+0000] {local.py:820} INFO - Assigning inlets/outlets without DatasetAlias
+[2026-02-09T05:41:55.322+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-02-09T05:41:55.361+0000] {dag.py:3947} INFO - Setting next_dagrun for cosmos_dbt_jaffle_shop to None, run_after=None
+[2026-02-09T05:41:55.416+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-02-09T05:41:55.438+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=cosmos_dbt_jaffle_shop, task_id=raw_customers_seed, run_id=manual__2026-02-09T05:41:30.898214+00:00, execution_date=20260209T054130, start_date=20260209T054131, end_date=20260209T054155
+[2026-02-09T05:41:55.560+0000] {local_task_job_runner.py:245} INFO - Task exited with return code 0
+[2026-02-09T05:41:55.639+0000] {taskinstance.py:3503} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-02-09T05:41:55.646+0000] {local_task_job_runner.py:224} INFO - ::endgroup::

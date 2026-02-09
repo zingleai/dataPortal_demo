@@ -1,0 +1,18 @@
+[2026-02-03T17:50:17.788+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-02-03T17:50:17.823+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: dbt_jaffle_shop.generate_dbt_profiles manual__2026-02-03T17:48:13.864951+00:00 [queued]>
+[2026-02-03T17:50:17.836+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: dbt_jaffle_shop.generate_dbt_profiles manual__2026-02-03T17:48:13.864951+00:00 [queued]>
+[2026-02-03T17:50:17.837+0000] {taskinstance.py:2306} INFO - Starting attempt 2 of 2
+[2026-02-03T17:50:17.857+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): generate_dbt_profiles> on 2026-02-03 17:48:13.864951+00:00
+[2026-02-03T17:50:17.875+0000] {standard_task_runner.py:64} INFO - Started process 191 to run task
+[2026-02-03T17:50:17.886+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'dbt_jaffle_shop', 'generate_dbt_profiles', 'manual__2026-02-03T17:48:13.864951+00:00', '--job-id', '8', '--raw', '--subdir', 'DAGS_FOLDER/dbt_jaffle_shop_dag.py', '--cfg-path', '/tmp/tmp268dxviv']
+[2026-02-03T17:50:17.889+0000] {standard_task_runner.py:91} INFO - Job 8: Subtask generate_dbt_profiles
+[2026-02-03T17:50:17.944+0000] {task_command.py:426} INFO - Running <TaskInstance: dbt_jaffle_shop.generate_dbt_profiles manual__2026-02-03T17:48:13.864951+00:00 [running]> on host 0b025c527a63
+[2026-02-03T17:50:18.047+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='dbt_jaffle_shop' AIRFLOW_CTX_TASK_ID='generate_dbt_profiles' AIRFLOW_CTX_EXECUTION_DATE='2026-02-03T17:48:13.864951+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-02-03T17:48:13.864951+00:00'
+[2026-02-03T17:50:18.049+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-02-03T17:50:18.070+0000] {logging_mixin.py:188} INFO - Generated dbt profiles.yml at: /usr/local/***/dbt/profiles.yml
+[2026-02-03T17:50:18.071+0000] {python.py:237} INFO - Done. Returned value was: /usr/local/***/dbt/profiles.yml
+[2026-02-03T17:50:18.071+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-02-03T17:50:18.094+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=dbt_jaffle_shop, task_id=generate_dbt_profiles, run_id=manual__2026-02-03T17:48:13.864951+00:00, execution_date=20260203T174813, start_date=20260203T175017, end_date=20260203T175018
+[2026-02-03T17:50:18.139+0000] {local_task_job_runner.py:245} INFO - Task exited with return code 0
+[2026-02-03T17:50:18.169+0000] {taskinstance.py:3503} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-02-03T17:50:18.172+0000] {local_task_job_runner.py:224} INFO - ::endgroup::

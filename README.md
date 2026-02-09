@@ -1,250 +1,96 @@
-# mattermost-data-warehouse
+Overview
+========
 
-This repo contains the code for loading data to Mattermost's data warehouse, performing transformations and exporting 
-data to other tools.
+Welcome to Astronomer! This project was generated after you ran 'astro dev init' using the Astronomer CLI. This readme describes the contents of the project, as well as how to run Apache Airflow on your local machine.
 
-<!-- TOC -->
-* [mattermost-data-warehouse](#mattermost-data-warehouse)
-  * [Repository structure](#repository-structure)
-  * [What does this repo contain?](#what-does-this-repo-contain)
-    * [Extract](#extract)
-    * [Transform](#transform)
-    * [Load](#load)
-    * [Billing](#billing)
-    * [Utils](#utils)
-    * [DAGs](#dags)
-  * [DBT setup & development](#dbt-setup--development)
-  * [Python Development](#python-development)
-    * [Requirements](#requirements)
-    * [Install dependencies](#install-dependencies)
-    * [Adding dependencies](#adding-dependencies)
-  * [Configuration](#configuration)
-    * [Snowflake connections](#snowflake-connections)
-  * [Airflow](#airflow)
-<!-- TOC -->
+Project Contents
+================
 
-## Repository structure
+Your Astro project contains the following files and folders:
 
-```
-.
-├── airflow                 <--- Airflow related code.
-│  ├── dags                 <--- DAGs executed by airflow.
-│  ├── plugins              <--- Custom airflow plugins used with DAGs.
-│  └── tests                <--- Tests for dags and plugins.
-├── docs                    <--- Extra documentation.
-├── extract                 <--- Python scripts that extract data from various locations.
-│  └── s3_extract           <--- Various utilities for importing data from S3 to Snowflake
-├── load        
-│  └── snowflake            <--- Snowflake role definitions
-├── README.md               <--- This file
-├── poetry.lock             <--- Pinned dependency versions
-├── pyproject.toml          <--- PEP-518 build system requirements
-├── requirements.txt        <--- Dependencies (deprecated)
-├── tests                   <--- Unit tests for python code.
-├── transform
-│  ├── snowflake-dbt        <--- Snowflake DBT models.
-│  ├── mattermost-analytics <--- New DBT project for Mattermost analytics.
-│  └── sql                  <--- SQL scripts that get executed by DAGs
-└── utils                   <--- Various Python scripts
-```
+- dags: This folder contains the Python files for your Airflow DAGs. By default, this directory includes one example DAG:
+    - `example_astronauts`: This DAG shows a simple ETL pipeline example that queries the list of astronauts currently in space from the Open Notify API and prints a statement for each astronaut. The DAG uses the TaskFlow API to define tasks in Python, and dynamic task mapping to dynamically print a statement for each astronaut. For more on how this DAG works, see our [Getting started tutorial](https://www.astronomer.io/docs/learn/get-started-with-airflow).
+- Dockerfile: This file contains a versioned Astro Runtime Docker image that provides a differentiated Airflow experience. If you want to execute other commands or overrides at runtime, specify them here.
+- include: This folder contains any additional files that you want to include as part of your project. It is empty by default.
+- packages.txt: Install OS-level packages needed for your project by adding them to this file. It is empty by default.
+- requirements.txt: Install Python packages needed for your project by adding them to this file. It is empty by default.
+- plugins: Add custom or community plugins for your project to this file. It is empty by default.
+- airflow_settings.yaml: Use this local-only file to specify Airflow Connections, Variables, and Pools instead of entering them in the Airflow UI as you develop DAGs in this project.
 
-## What does this repo contain?
+Deploy Your Project Locally
+===========================
 
-### Extract
+Start Airflow on your local machine by running 'astro dev start'.
 
-Tools for extracting data 
-- from S3 to Snowflake and
-- from Snowflake to Postgres.
+This command will spin up five Docker containers on your machine, each for a different Airflow component:
 
-All extractions are executed using Airflow on a Kubernetes cluster.
+- Postgres: Airflow's Metadata Database
+- Scheduler: The Airflow component responsible for monitoring and triggering tasks
+- DAG Processor: The Airflow component responsible for parsing DAGs
+- API Server: The Airflow component responsible for serving the Airflow UI and API
+- Triggerer: The Airflow component responsible for triggering deferred tasks
 
-### Transform
+When all five containers are ready the command will open the browser to the Airflow UI at http://localhost:8080/. You should also be able to access your Postgres Database at 'localhost:5432/postgres' with username 'postgres' and password 'postgres'.
 
-- DBT project for running transformations on Snowflake. The DBT project runs on DBT cloud.
-- SQL scripts for NPS feedback. The scripts are executed by an Airflow DAG.
+Note: If you already have either of the above ports allocated, you can either [stop your existing Docker containers or change the port](https://www.astronomer.io/docs/astro/cli/troubleshoot-locally#ports-are-not-available-for-my-local-airflow-webserver).
 
-### Load
+**Avoid needing sudo for dags/dbt/logs/plugins:** Before `docker-compose up`, set `export AIRFLOW_UID=$(id -u)` so files created in those folders are owned by your user. Or run once: `sudo chown -R $(whoami):$(id -gn) dags dbt logs plugins`.
 
-Snowflake role definitions. An Airflow DAG runs the update.
+Deploy Your Project to Astronomer
+=================================
 
-### Billing
+If you have an Astronomer account, pushing code to a Deployment on Astronomer is simple. For deploying instructions, refer to Astronomer documentation: https://www.astronomer.io/docs/astro/deploy-code/
 
-Trigger building invoice for subscriptions. Triggered via an Airflow DAG.
+Local dbt environment (run dbt outside Docker)
+==============================================
 
-### Utils
+To run dbt locally (e.g. `dbt run --select tag:nightly` for mattermost-analytics):
 
-A set of Python scripts performing custom ETLs. The utilities run as part of Airflow DAGs.
+1. **Prerequisites** (if needed):
+   - Ubuntu/Debian: `sudo apt install python3-venv python3-pip`
+   - macOS: Python 3 usually includes venv
 
-### DAGs
+2. **Create venv and install dbt + dbt-snowflake** (from this directory):
+   ```bash
+   ./scripts/setup_dbt_env.sh
+   ```
 
-Airflow DAGs that orchestrate ETL pipelines.
+3. **Activate and run**:
+   ```bash
+   source .venv/bin/activate
+   cd dbt/mattermost-analytics
+   export DBT_PROFILES_DIR="$(pwd)/.."   # so profiles.yml in dbt/ is used
+   dbt run --select tag:nightly
+   ```
+   Or in one line from `airflow_dbt`:
+   ```bash
+   source .venv/bin/activate && cd dbt/mattermost-analytics && DBT_PROFILES_DIR="$PWD/.." dbt run --select tag:nightly
+   ```
 
-## DBT setup & development
+Profiles (Snowflake) are read from `dbt/profiles.yml`; use the same connection as in Airflow/docker-compose.
 
-Please see [DBT setup instructions](docs/DBT.md) for setting up DBT and for performing common operations.
+4. **If you see "Permission denied" on `logs/` or `target/`** (e.g. after cloning or when dbt dir was created by root):
+   ```bash
+   ./scripts/fix_dbt_permissions.sh
+   ```
+   Run once; it uses sudo to give your user ownership of `dbt/` so you never need sudo for dbt again.
 
-[DBT development guidelines](docs/DBT-dev.md) contains instructions about the DBT development environment, as well as for
-common development operations.
+5. **Cosmos DAGs (per-model / per-test):** The project uses [Astronomer Cosmos](https://github.com/astronomer/astronomer-cosmos) to expose dbt as Airflow DAGs where each model and its tests are separate tasks:
+   - **cosmos_dbt_jaffle_shop** – jaffle_shop project
+   - **cosmos_dbt_mattermost** – mattermost_analytics (filtered by `tag:utilities` and `tag:nightly` by default; edit `select` in the DAG to run all)
+   Ensure the Snowflake connection `snowflake_default` exists in Airflow (Admin → Connections). Rebuild the image after adding `astronomer-cosmos[dbt-snowflake]` to `requirements.txt`.
 
-## Python Development
+6. **Mattermost-analytics dbt: "Insufficient privileges" or "TELEMETRY_DAYS does not exist"**
+   - **Hook error:** The project’s `on-run-start` creates UDFs in the profile schema (e.g. STAGING). If your Snowflake role can’t `CREATE FUNCTION` there, set in `dbt/mattermost-analytics/dbt_project.yml` under `vars`: `skip_run_start_hooks: true` (already set for demo), or pass `--vars '{"skip_run_start_hooks": true}'`. To use the UDFs, grant the dbt role `CREATE` on that schema and set `skip_run_start_hooks: false`.
+   - **Missing TELEMETRY_DAYS:** Build the date spine first, then other models:
+     ```bash
+     cd dbt/mattermost-analytics && DBT_PROFILES_DIR="$PWD/.."
+     dbt run --select telemetry_days
+     dbt run --select dim_date
+     # or dbt run --select tag:nightly
+     ```
 
-### Requirements
+Contact
+=======
 
-- [Poetry](https://python-poetry.org/docs/#installation)
-
-### Install dependencies
-
-Run the following commands:
-```bash
-poetry install
-```
-
-### Adding dependencies
-
-Additional dependencies can be specified at `pyproject.toml`. [Poetry's documentation](https://python-poetry.org/docs/basic-usage/#specifying-dependencies) 
-provides examples. Please prefer using `poetry` CLI, as it also updates `poetry.lock` file and "pins" any new dependencies.
-
-> Note that currently there's a `requirements.txt` file. This file will be deprecated.
-
-## Configuration
-
-### Snowflake connections
-
-Snowflake connection details can be configured by adding the proper environment variables. Each role requires a
-different set of environment variables. The following table describes the required environment variables for each role:
-
-<table>
-  <thead>
-   <tr>
-    <th>Role</th>
-    <th>Environment variable</th>
-    <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <!-- SYSADMIN -->
-    <tr>
-        <td rowspan=5>SYSADMIN</td>
-        <td>SNOWFLAKE_USER</td>
-        <td>Username</td>
-    </tr>
-    <tr>
-        <td>SNOWFLAKE_PASSWORD</td>
-        <td>Password</td>
-    </tr>
-    <tr>
-        <td>SNOWFLAKE_ACCOUNT</td>
-        <td>Snowflake account to connect to</td>
-    </tr>
-    <tr>
-        <td>SNOWFLAKE_LOAD_DATABASE</td>
-        <td>Database to load data to</td>
-    </tr>
-    <tr>
-        <td>SNOWFLAKE_LOAD_WAREHOUSE</td>
-        <td>Warehouse to load data to</td>
-    </tr>
-    <!-- ANALYTICS_LOADER -->
-    <tr>
-        <td rowspan=5>ANALYTICS_LOADER</td>
-        <td>SNOWFLAKE_LOAD_USER</td>
-        <td>Username</td>
-    </tr>
-    <tr>
-        <td>SNOWFLAKE_LOAD_PASSWORD</td>
-        <td>Password</td>
-    </tr>
-    <tr>
-        <td>SNOWFLAKE_ACCOUNT</td>
-        <td>Snowflake account to connect to</td>
-    </tr>
-    <tr>
-        <td>SNOWFLAKE_TRANSFORM_DATABASE</td>
-        <td>Database to load data to</td>
-    </tr>
-    <tr>
-        <td>SNOWFLAKE_LOAD_WAREHOUSE</td>
-        <td>Warehouse to load data to</td>
-    </tr>
-    <!-- LOADER -->
-    <tr>
-        <td rowspan=5>LOADER</td>
-        <td>SNOWFLAKE_LOAD_USER</td>
-        <td>Username</td>
-    </tr>
-    <tr>
-        <td>SNOWFLAKE_LOAD_PASSWORD</td>
-        <td>Password</td>
-    </tr>
-    <tr>
-        <td>SNOWFLAKE_ACCOUNT</td>
-        <td>Snowflake account to connect to</td>
-    </tr>
-    <tr>
-        <td>SNOWFLAKE_LOAD_DATABASE</td>
-        <td>Database to load data to</td>
-    </tr>
-    <tr>
-        <td>SNOWFLAKE_LOAD_WAREHOUSE</td>
-        <td>Warehouse to load data to</td>
-    </tr>
-    <!-- TRANSFORMER -->
-    <tr>
-        <td rowspan=5>TRANSFORMER</td>
-        <td>SNOWFLAKE_USER</td>
-        <td>Username</td>
-    </tr>
-    <tr>
-        <td>SNOWFLAKE_PASSWORD</td>
-        <td>Password</td>
-    </tr>
-    <tr>
-        <td>SNOWFLAKE_ACCOUNT</td>
-        <td>Snowflake account to connect to</td>
-    </tr>
-    <tr>
-        <td>SNOWFLAKE_TRANSFORM_DATABASE</td>
-        <td>Database to use for transforming data</td>
-    </tr>
-    <tr>
-        <td>SNOWFLAKE_TRANSFORM_WAREHOUSE</td>
-        <td>Warehouse to store transformed data to</td>
-    </tr>
-    <!-- PERMISSIONS -->
-    <tr>
-        <td rowspan=5>PERMISSIONS</td>
-        <td>PERMISSION_BOT_USER</td>
-        <td>Username</td>
-    </tr>
-    <tr>
-        <td>PERMISSION_BOT_PASSWORD</td>
-        <td>Password</td>
-    </tr>
-    <tr>
-        <td>PERMISSION_BOT_ACCOUNT</td>
-        <td>Snowflake account to connect to</td>
-    </tr>
-    <tr>
-        <td>PERMISSION_BOT_DATABASE</td>
-        <td>Database to use for transforming data</td>
-    </tr>
-    <tr>
-        <td>PERMISSION_BOT_WAREHOUSE</td>
-        <td>Warehouse to store transformed data to</td>
-    </tr>
-    <tr>
-      <td>RELEASE_LOCATION</td>
-      <td>Location to load release data from</td>
-    </tr>
-  </tbody>
-</table>
-
-## Airflow
-
-Please see the [separate documentation file](docs/Airflow.md).
-
-
-# Notes
-
-This product includes GeoLite2 data created by MaxMind, available from
-<a href="https://www.maxmind.com">https://www.maxmind.com</a>.
+The Astronomer CLI is maintained with love by the Astronomer team. To report a bug or suggest a change, reach out to our support.
