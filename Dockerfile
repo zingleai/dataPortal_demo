@@ -10,8 +10,7 @@ COPY dbt/ /usr/local/airflow/dbt/
 
 # Ensure astro user can write to target/, logs/ in all dbt projects
 USER root
-RUN mkdir -p /usr/local/airflow/dbt/jaffle_shop/target /usr/local/airflow/dbt/jaffle_shop/logs \
-    /usr/local/airflow/dbt/mattermost-analytics/target /usr/local/airflow/dbt/mattermost-analytics/logs \
+RUN mkdir -p /usr/local/airflow/dbt/target /usr/local/airflow/dbt/logs \
     && chown -R astro:astro /usr/local/airflow/dbt \
     && chmod -R 775 /usr/local/airflow/dbt
 USER astro

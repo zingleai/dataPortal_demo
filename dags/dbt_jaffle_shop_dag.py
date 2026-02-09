@@ -26,7 +26,7 @@ from airflow.operators.python import PythonOperator
 
 from _dbt_profiles import DBT_PROFILES_DIR, generate_dbt_profiles
 
-DBT_PROJECT_DIR = "/usr/local/airflow/dbt/jaffle_shop"
+DBT_PROJECT_DIR = "/usr/local/airflow/dbt"
 
 
 default_args = {

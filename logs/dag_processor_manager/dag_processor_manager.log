@@ -131342,3 +131342,365 @@ File Path                                          PID    Runtime      # DAGs   
 /usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.90s           2026-02-09T06:36:54
 /usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.40s           2026-02-09T06:36:47
 ================================================================================
+[2026-02-09T06:37:44.648+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           1           0  2.48s           2026-02-09T06:37:38
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.79s           2026-02-09T06:37:25
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.36s           2026-02-09T06:37:18
+================================================================================
+[2026-02-09T06:38:15.086+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           1           0  2.47s           2026-02-09T06:38:11
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.55s           2026-02-09T06:37:56
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.37s           2026-02-09T06:37:49
+================================================================================
+[2026-02-09T06:38:22.581+0000] {manager.py:737} INFO - Searching for files in /usr/local/airflow/dags
+[2026-02-09T06:38:22.591+0000] {manager.py:740} INFO - There are 3 files in /usr/local/airflow/dags
+[2026-02-09T06:38:45.383+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  1.04s           2026-02-09T06:38:28
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.44s           2026-02-09T06:38:19
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           1           0  0.38s           2026-02-09T06:38:42
+================================================================================
+[2026-02-09T06:39:15.673+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           1           0  2.31s           2026-02-09T06:39:14
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.78s           2026-02-09T06:39:00
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.41s           2026-02-09T06:38:50
+================================================================================
+[2026-02-09T06:39:46.100+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                            PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py   2652  1.08s             1           0  2.31s           2026-02-09T06:39:14
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.71s           2026-02-09T06:39:31
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.32s           2026-02-09T06:39:21
+================================================================================
+[2026-02-09T06:40:16.838+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           1           0  2.16s           2026-02-09T06:39:47
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.48s           2026-02-09T06:40:02
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.38s           2026-02-09T06:39:51
+================================================================================
+[2026-02-09T06:40:47.570+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           1           0  1.08s           2026-02-09T06:40:18
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.49s           2026-02-09T06:40:33
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.25s           2026-02-09T06:40:22
+================================================================================
+[2026-02-09T06:41:17.986+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           1           0  1.08s           2026-02-09T06:40:50
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.89s           2026-02-09T06:41:04
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.13s           2026-02-09T06:40:52
+================================================================================
+[2026-02-09T06:41:48.656+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           1           0  2.30s           2026-02-09T06:41:23
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.95s           2026-02-09T06:41:36
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.37s           2026-02-09T06:41:23
+================================================================================
+[2026-02-09T06:42:18.897+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           1           0  1.88s           2026-02-09T06:41:55
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.42s           2026-02-09T06:41:54
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.33s           2026-02-09T06:42:07
+================================================================================
+[2026-02-09T06:42:49.106+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.11s           2026-02-09T06:42:38
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           0           1  0.07s           2026-02-09T06:42:26
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.05s           2026-02-09T06:42:24
+================================================================================
+[2026-02-09T06:43:19.307+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.12s           2026-02-09T06:43:08
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           0           1  0.07s           2026-02-09T06:42:56
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.06s           2026-02-09T06:42:55
+================================================================================
+[2026-02-09T06:43:23.323+0000] {manager.py:737} INFO - Searching for files in /usr/local/airflow/dags
+[2026-02-09T06:43:23.325+0000] {manager.py:740} INFO - There are 3 files in /usr/local/airflow/dags
+[2026-02-09T06:43:49.583+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.11s           2026-02-09T06:43:38
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.08s           2026-02-09T06:43:25
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           0           1  0.06s           2026-02-09T06:43:26
+================================================================================
+[2026-02-09T06:44:19.944+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           2           0  7.26s           2026-02-09T06:44:09
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.17s           2026-02-09T06:44:02
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.06s           2026-02-09T06:43:55
+================================================================================
+[2026-02-09T06:44:50.222+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           1           0  0.24s           2026-02-09T06:44:40
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.12s           2026-02-09T06:44:33
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.06s           2026-02-09T06:44:26
+================================================================================
+[2026-02-09T06:45:20.478+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           1           0  0.28s           2026-02-09T06:45:10
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.12s           2026-02-09T06:45:03
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.05s           2026-02-09T06:44:56
+================================================================================
+[2026-02-09T06:45:50.751+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           1           0  0.26s           2026-02-09T06:45:40
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.13s           2026-02-09T06:45:33
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.05s           2026-02-09T06:45:26
+================================================================================
+[2026-02-09T06:46:21.027+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           1           0  0.24s           2026-02-09T06:46:11
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.13s           2026-02-09T06:46:03
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.06s           2026-02-09T06:45:56
+================================================================================
+[2026-02-09T06:46:51.277+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           1           0  0.23s           2026-02-09T06:46:41
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.11s           2026-02-09T06:46:34
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.05s           2026-02-09T06:46:27
+================================================================================
+[2026-02-09T06:47:21.529+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           1           0  0.24s           2026-02-09T06:47:11
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.11s           2026-02-09T06:47:04
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.05s           2026-02-09T06:46:57
+================================================================================
+[2026-02-09T06:47:38.536+0000] {manager.py:452} INFO - Exiting gracefully upon receiving signal 15
+[2026-02-09T06:47:44.588+0000] {manager.py:470} INFO - Processing files using up to 2 processes at a time 
+[2026-02-09T06:47:44.589+0000] {manager.py:471} INFO - Process each file at most once every 30 seconds
+[2026-02-09T06:47:44.590+0000] {manager.py:472} INFO - Checking for new files in /usr/local/airflow/dags every 300 seconds
+[2026-02-09T06:47:44.590+0000] {manager.py:737} INFO - Searching for files in /usr/local/airflow/dags
+[2026-02-09T06:47:44.594+0000] {manager.py:740} INFO - There are 3 files in /usr/local/airflow/dags
+[2026-02-09T06:47:44.695+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                            PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  ----------
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py       160  0.03s             0           0
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py    157  0.05s             0           0
+================================================================================
+[2026-02-09T06:48:15.336+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                            PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py    190  0.16s             1           0  0.32s           2026-02-09T06:47:44
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py       193  0.08s             1           0  0.17s           2026-02-09T06:47:44
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.07s           2026-02-09T06:47:44
+================================================================================
+[2026-02-09T06:48:45.895+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           1           0  2.58s           2026-02-09T06:48:17
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  1.01s           2026-02-09T06:48:16
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.48s           2026-02-09T06:48:16
+================================================================================
+[2026-02-09T06:49:16.392+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           1           0  2.17s           2026-02-09T06:48:50
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  1.07s           2026-02-09T06:48:48
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.57s           2026-02-09T06:48:47
+================================================================================
+[2026-02-09T06:49:47.348+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           1           0  1.85s           2026-02-09T06:49:22
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.75s           2026-02-09T06:49:19
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.41s           2026-02-09T06:49:18
+================================================================================
+[2026-02-09T06:50:17.396+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           1           0  2.10s           2026-02-09T06:49:54
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  1.14s           2026-02-09T06:49:50
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.50s           2026-02-09T06:49:50
+================================================================================
+[2026-02-09T06:50:47.470+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           1           0  2.42s           2026-02-09T06:50:27
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.99s           2026-02-09T06:50:21
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.45s           2026-02-09T06:50:20
+================================================================================
+[2026-02-09T06:51:17.513+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           1           0  2.62s           2026-02-09T06:51:00
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.88s           2026-02-09T06:50:53
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.48s           2026-02-09T06:50:51
+================================================================================
+[2026-02-09T06:51:47.938+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           1           0  0.88s           2026-02-09T06:51:31
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.86s           2026-02-09T06:51:23
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.46s           2026-02-09T06:51:22
+================================================================================
+[2026-02-09T06:52:18.087+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           1           0  2.20s           2026-02-09T06:52:03
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.67s           2026-02-09T06:51:55
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.27s           2026-02-09T06:51:52
+================================================================================
+[2026-02-09T06:52:45.026+0000] {manager.py:737} INFO - Searching for files in /usr/local/airflow/dags
+[2026-02-09T06:52:45.037+0000] {manager.py:740} INFO - There are 3 files in /usr/local/airflow/dags
+[2026-02-09T06:52:48.172+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           1           0  1.77s           2026-02-09T06:52:36
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.56s           2026-02-09T06:52:25
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.34s           2026-02-09T06:52:23
+================================================================================
+[2026-02-09T06:53:18.201+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           1           0  2.16s           2026-02-09T06:53:09
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.26s           2026-02-09T06:52:56
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.24s           2026-02-09T06:52:53
+================================================================================
+[2026-02-09T06:53:49.076+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           1           0  1.67s           2026-02-09T06:53:41
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.80s           2026-02-09T06:53:28
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.40s           2026-02-09T06:53:24
+================================================================================
+[2026-02-09T06:54:19.325+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.75s           2026-02-09T06:53:59
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.36s           2026-02-09T06:53:55
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           1           0  0.28s           2026-02-09T06:54:11
+================================================================================
+[2026-02-09T06:54:49.358+0000] {manager.py:878} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                          PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+-------------------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/usr/local/airflow/dags/cosmos_dbt_jaffle_shop.py                           1           0  1.66s           2026-02-09T06:54:43
+/usr/local/airflow/dags/dbt_jaffle_shop_dag.py                              1           0  0.75s           2026-02-09T06:54:30
+/usr/local/airflow/dags/_dbt_profiles.py                                    0           0  0.06s           2026-02-09T06:54:25
+================================================================================

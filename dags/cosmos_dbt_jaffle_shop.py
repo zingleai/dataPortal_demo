@@ -6,7 +6,7 @@ per model and test in the Airflow UI.
 
 Prerequisites:
 - Snowflake connection: conn_id="snowflake_default".
-- dbt project at /usr/local/airflow/dbt/jaffle_shop.
+- dbt project at /usr/local/airflow/dbt.
 """
 from datetime import datetime
 from pathlib import Path
@@ -16,7 +16,7 @@ from cosmos.constants import LoadMode, ExecutionMode, TestBehavior
 from cosmos.profiles.snowflake import SnowflakeUserPasswordProfileMapping
 
 AIRFLOW_HOME = Path("/usr/local/airflow")
-DBT_PROJECT_PATH = AIRFLOW_HOME / "dbt" / "jaffle_shop"
+DBT_PROJECT_PATH = AIRFLOW_HOME / "dbt"
 
 profile_config = ProfileConfig(
     profile_name="jaffle_shop",

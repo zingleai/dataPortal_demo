@@ -1598,3 +1598,173 @@
 [2026-02-09T06:37:18.085+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:37:18.084+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
 [2026-02-09T06:37:18.092+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
 [2026-02-09T06:37:18.121+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.129 seconds
+[2026-02-09T06:37:48.934+0000] {processor.py:161} INFO - Started process (PID=2332) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:37:48.948+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:37:48.950+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:37:48.949+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:37:48.973+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:37:49.044+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.160 seconds
+[2026-02-09T06:38:19.308+0000] {processor.py:161} INFO - Started process (PID=2419) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:38:19.312+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:38:19.322+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:38:19.319+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:38:19.340+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:38:19.441+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.193 seconds
+[2026-02-09T06:38:50.349+0000] {processor.py:161} INFO - Started process (PID=2524) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:38:50.356+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:38:50.357+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:38:50.357+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:38:50.374+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:38:50.494+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.181 seconds
+[2026-02-09T06:39:20.871+0000] {processor.py:161} INFO - Started process (PID=2583) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:39:20.879+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:39:20.884+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:39:20.879+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:39:20.892+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:39:20.971+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.139 seconds
+[2026-02-09T06:39:51.358+0000] {processor.py:161} INFO - Started process (PID=2673) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:39:51.369+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:39:51.370+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:39:51.370+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:39:51.381+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:39:51.466+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.150 seconds
+[2026-02-09T06:40:22.057+0000] {processor.py:161} INFO - Started process (PID=2769) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:40:22.061+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:40:22.064+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:40:22.063+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:40:22.079+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:40:22.133+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.109 seconds
+[2026-02-09T06:40:52.761+0000] {processor.py:161} INFO - Started process (PID=2871) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:40:52.763+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:40:52.765+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:40:52.764+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:40:52.767+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:40:52.785+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.033 seconds
+[2026-02-09T06:41:23.298+0000] {processor.py:161} INFO - Started process (PID=2931) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:41:23.310+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:41:23.320+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:41:23.319+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:41:23.340+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:41:23.410+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.169 seconds
+[2026-02-09T06:41:54.011+0000] {processor.py:161} INFO - Started process (PID=3009) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:41:54.020+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:41:54.028+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:41:54.024+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:41:54.043+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:41:54.139+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.177 seconds
+[2026-02-09T06:42:24.945+0000] {processor.py:161} INFO - Started process (PID=3097) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:42:24.946+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:42:24.947+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:42:24.947+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:42:24.949+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:42:24.964+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.025 seconds
+[2026-02-09T06:42:55.152+0000] {processor.py:161} INFO - Started process (PID=3112) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:42:55.154+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:42:55.154+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:42:55.154+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:42:55.156+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:42:55.172+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.028 seconds
+[2026-02-09T06:43:25.376+0000] {processor.py:161} INFO - Started process (PID=3127) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:43:25.377+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:43:25.378+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:43:25.378+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:43:25.380+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:43:25.399+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.033 seconds
+[2026-02-09T06:43:55.631+0000] {processor.py:161} INFO - Started process (PID=3142) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:43:55.633+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:43:55.634+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:43:55.633+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:43:55.636+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:43:55.650+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.027 seconds
+[2026-02-09T06:44:25.991+0000] {processor.py:161} INFO - Started process (PID=3168) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:44:25.992+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:44:25.993+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:44:25.992+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:44:25.995+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:44:26.010+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.027 seconds
+[2026-02-09T06:44:56.270+0000] {processor.py:161} INFO - Started process (PID=3183) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:44:56.272+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:44:56.273+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:44:56.272+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:44:56.275+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:44:56.289+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.026 seconds
+[2026-02-09T06:45:26.525+0000] {processor.py:161} INFO - Started process (PID=3198) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:45:26.526+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:45:26.527+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:45:26.527+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:45:26.529+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:45:26.544+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.026 seconds
+[2026-02-09T06:45:56.799+0000] {processor.py:161} INFO - Started process (PID=3213) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:45:56.800+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:45:56.801+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:45:56.801+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:45:56.803+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:45:56.818+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.027 seconds
+[2026-02-09T06:46:27.074+0000] {processor.py:161} INFO - Started process (PID=3228) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:46:27.075+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:46:27.075+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:46:27.075+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:46:27.077+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:46:27.092+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.026 seconds
+[2026-02-09T06:46:57.327+0000] {processor.py:161} INFO - Started process (PID=3243) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:46:57.329+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:46:57.329+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:46:57.329+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:46:57.331+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:46:57.345+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.025 seconds
+[2026-02-09T06:47:27.585+0000] {processor.py:161} INFO - Started process (PID=3258) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:47:27.586+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:47:27.587+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:47:27.587+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:47:27.589+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:47:27.604+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.026 seconds
+[2026-02-09T06:47:44.866+0000] {processor.py:161} INFO - Started process (PID=165) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:47:44.867+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:47:44.869+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:47:44.868+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:47:44.871+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:47:44.889+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.032 seconds
+[2026-02-09T06:48:16.476+0000] {processor.py:161} INFO - Started process (PID=198) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:48:16.481+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:48:16.482+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:48:16.482+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:48:16.502+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:48:16.584+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.144 seconds
+[2026-02-09T06:48:47.362+0000] {processor.py:161} INFO - Started process (PID=244) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:48:47.381+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:48:47.407+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:48:47.386+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:48:47.428+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:48:47.542+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.280 seconds
+[2026-02-09T06:49:18.723+0000] {processor.py:161} INFO - Started process (PID=313) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:49:18.727+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:49:18.738+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:49:18.737+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:49:18.757+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:49:18.840+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.185 seconds
+[2026-02-09T06:49:49.770+0000] {processor.py:161} INFO - Started process (PID=375) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:49:49.785+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:49:49.787+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:49:49.786+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:49:49.807+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:49:49.909+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.215 seconds
+[2026-02-09T06:50:20.358+0000] {processor.py:161} INFO - Started process (PID=466) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:50:20.368+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:50:20.381+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:50:20.371+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:50:20.401+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:50:20.495+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.202 seconds
+[2026-02-09T06:50:51.222+0000] {processor.py:161} INFO - Started process (PID=562) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:50:51.232+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:50:51.243+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:50:51.233+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:50:51.260+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:50:51.375+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.214 seconds
+[2026-02-09T06:51:21.744+0000] {processor.py:161} INFO - Started process (PID=620) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:51:21.761+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:51:21.775+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:51:21.764+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:51:21.794+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:51:21.870+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.175 seconds
+[2026-02-09T06:51:52.511+0000] {processor.py:161} INFO - Started process (PID=704) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:51:52.520+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:51:52.529+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:51:52.524+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:51:52.538+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:51:52.591+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.134 seconds
+[2026-02-09T06:52:23.283+0000] {processor.py:161} INFO - Started process (PID=804) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:52:23.298+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:52:23.306+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:52:23.301+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:52:23.317+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:52:23.396+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.140 seconds
+[2026-02-09T06:52:53.673+0000] {processor.py:161} INFO - Started process (PID=888) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:52:53.675+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:52:53.680+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:52:53.680+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:52:53.688+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:52:53.737+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.100 seconds
+[2026-02-09T06:53:24.440+0000] {processor.py:161} INFO - Started process (PID=969) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:53:24.443+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:53:24.451+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:53:24.450+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:53:24.465+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:53:24.562+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.168 seconds
+[2026-02-09T06:53:55.340+0000] {processor.py:161} INFO - Started process (PID=1056) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:53:55.343+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:53:55.349+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:53:55.349+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:53:55.362+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:53:55.418+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.116 seconds
+[2026-02-09T06:54:25.653+0000] {processor.py:161} INFO - Started process (PID=1164) to work on /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:54:25.654+0000] {processor.py:830} INFO - Processing file /usr/local/airflow/dags/_dbt_profiles.py for tasks to queue
+[2026-02-09T06:54:25.655+0000] {logging_mixin.py:188} INFO - [2026-02-09T06:54:25.655+0000] {dagbag.py:545} INFO - Filling up the DagBag from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:54:25.657+0000] {processor.py:842} WARNING - No viable dags retrieved from /usr/local/airflow/dags/_dbt_profiles.py
+[2026-02-09T06:54:25.672+0000] {processor.py:183} INFO - Processing /usr/local/airflow/dags/_dbt_profiles.py took 0.026 seconds
