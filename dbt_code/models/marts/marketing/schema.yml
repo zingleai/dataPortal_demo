@@ -180,7 +180,7 @@ models:
     description: >
       Payment channel attribution analysis broken down by customer segment and
       spend tier. Classifies orders by primary payment channel (Credit Card Only,
-      Coupon Only, Mixed CC+Coupon, Bank Transfer, Gift Card). Helps understand
+      Coupon Plus, Mixed CC+Coupon, Bank Transfer, Gift Card). Helps understand
       payment preferences across customer segments for targeting.
     group: marketing_analytics
     access: public

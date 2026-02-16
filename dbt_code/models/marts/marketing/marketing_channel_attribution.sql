@@ -13,10 +13,10 @@ final as (
         c.spend_tier,
         case
             when o.credit_card_amount > 0 and o.coupon_amount > 0 then 'Mixed (CC+Coupon)'
-            when o.credit_card_amount > 0 then 'Credit Card Only'
-            when o.coupon_amount > 0 then 'Coupon Only'
+            when o.credit_card_amount > 0 then 'Credit Card'
+            when o.coupon_amount > 0 then 'Discount Plus'
             when o.bank_transfer_amount > 0 then 'Bank Transfer'
-            when o.gift_card_amount > 0 then 'Gift Card'
+            when o.gift_card_amount > 0 then 'Apple Gift Card'
             else 'Unknown'
         end as primary_payment_channel,
         count(distinct o.order_id) as order_count,
@@ -31,9 +31,9 @@ final as (
         case
             when o.credit_card_amount > 0 and o.coupon_amount > 0 then 'Mixed (CC+Coupon)'
             when o.credit_card_amount > 0 then 'Credit Card Only'
-            when o.coupon_amount > 0 then 'Coupon Only'
+            when o.coupon_amount > 0 then 'Discount Plus'
             when o.bank_transfer_amount > 0 then 'Bank Transfer'
-            when o.gift_card_amount > 0 then 'Gift Card'
+            when o.gift_card_amount > 0 then 'Apple Gift Card'
             else 'Unknown'
         end
 )
