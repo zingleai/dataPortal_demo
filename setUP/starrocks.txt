@@ -1,0 +1,418 @@
+================================================================================
+  StarRocks on AWS EC2 — Full Setup Guide
+  Created: 2026-02-16
+================================================================================
+
+This document lists every step taken to install Docker, deploy StarRocks,
+configure the AuditLoader plugin, grant user privileges, and enable query
+history on the StarRocks Frontend UI.
+
+────────────────────────────────────────────────────────────────────────────────
+ STEP 1: Install Docker on Ubuntu (AWS EC2)
+────────────────────────────────────────────────────────────────────────────────
+
+  sudo apt-get update
+  sudo apt-get install -y docker.io
+  sudo systemctl enable --now docker
+  sudo usermod -aG docker ubuntu
+
+  # Log out and log back in so the group change applies.
+  # Until then, prefix docker commands with "sudo".
+
+────────────────────────────────────────────────────────────────────────────────
+ STEP 2: Pull and Run StarRocks (All-in-One Docker Image)
+────────────────────────────────────────────────────────────────────────────────
+
+  sudo docker pull starrocks/allin1-ubuntu
+
+  sudo docker run -d --name starrocks-quickstart \
+    -p 9030:9030 -p 8030:8030 -p 8040:8040 \
+    starrocks/allin1-ubuntu
+
+  # Ports:
+  #   9030 — MySQL protocol (query port)
+  #   8030 — FE HTTP UI (frontend web interface)
+  #   8040 — BE HTTP port
+
+  # Verify the container is running and healthy:
+  sudo docker ps
+
+────────────────────────────────────────────────────────────────────────────────
+ STEP 3: Create the Audit Database and Table
+────────────────────────────────────────────────────────────────────────────────
+
+  # Connect to StarRocks via the MySQL client inside the container:
+  sudo docker exec -it starrocks-quickstart \
+    mysql -P 9030 -h 127.0.0.1 -u root
+
+  # Then run the following SQL:
+
+  CREATE DATABASE IF NOT EXISTS starrocks_audit_db__;
+
+  CREATE TABLE IF NOT EXISTS starrocks_audit_db__.starrocks_audit_tbl__ (
+    queryId        VARCHAR(64)      COMMENT 'Unique ID of the query',
+    timestamp      DATETIME NOT NULL COMMENT 'Query start time',
+    queryType      VARCHAR(12)      COMMENT 'Query type (query, slow_query, connection)',
+    clientIp       VARCHAR(32)      COMMENT 'Client IP',
+    user           VARCHAR(64)      COMMENT 'Query username',
+    authorizedUser VARCHAR(64)      COMMENT 'Unique identifier of the user',
+    resourceGroup  VARCHAR(64)      COMMENT 'Resource group name',
+    catalog        VARCHAR(32)      COMMENT 'Catalog name',
+    db             VARCHAR(96)      COMMENT 'Database where the query runs',
+    state          VARCHAR(8)       COMMENT 'Query state (EOF, ERR, OK)',
+    errorCode      VARCHAR(512)     COMMENT 'Error code',
+    queryTime      BIGINT           COMMENT 'Query execution time (milliseconds)',
+    scanBytes      BIGINT           COMMENT 'Number of bytes scanned',
+    scanRows       BIGINT           COMMENT 'Number of rows scanned',
+    returnRows     BIGINT           COMMENT 'Number of rows returned',
+    cpuCostNs      BIGINT           COMMENT 'CPU time consumed (nanoseconds)',
+    memCostBytes   BIGINT           COMMENT 'Memory consumed (bytes)',
+    stmtId         INT              COMMENT 'Incremental ID of SQL statement',
+    isQuery        TINYINT          COMMENT 'Whether the SQL is a query (1 or 0)',
+    feIp           VARCHAR(128)     COMMENT 'FE IP that executed the statement',
+    stmt           VARCHAR(1048576) COMMENT 'Original SQL statement',
+    digest         VARCHAR(32)      COMMENT 'Fingerprint of slow SQL',
+    planCpuCosts   DOUBLE           COMMENT 'CPU usage during planning (nanoseconds)',
+    planMemCosts   DOUBLE           COMMENT 'Memory usage during planning (bytes)',
+    pendingTimeMs  BIGINT           COMMENT 'Time query waited in queue (milliseconds)',
+    candidateMVs   VARCHAR(65533) NULL COMMENT 'List of candidate materialized views',
+    hitMvs         VARCHAR(65533) NULL COMMENT 'List of matched materialized views',
+    warehouse      VARCHAR(32)    NULL COMMENT 'Warehouse name'
+  ) ENGINE = OLAP
+  DUPLICATE KEY (queryId, timestamp, queryType)
+  COMMENT 'Audit log table'
+  PARTITION BY date_trunc('day', timestamp)
+  PROPERTIES (
+    'replication_num' = '1',
+    'partition_live_number' = '30'
+  );
+
+  # NOTE: The table uses dynamic partitioning. The first partition is created
+  #       ~10 minutes after table creation by the dynamic partition scheduler.
+
+────────────────────────────────────────────────────────────────────────────────
+ STEP 4: Download and Install the AuditLoader Plugin
+────────────────────────────────────────────────────────────────────────────────
+
+  # Download the plugin zip inside the container:
+  sudo docker exec starrocks-quickstart bash -c \
+    "curl -sL -o /tmp/auditloader.zip \
+     'https://releases.starrocks.io/resources/auditloader.zip'"
+
+  # The zip contains:
+  #   auditloader.jar       — the plugin JAR
+  #   plugin.conf           — configuration (defaults are fine for root/no-password)
+  #   plugin.properties     — plugin metadata (do not modify)
+  #
+  # Default plugin.conf settings (no changes needed for the quickstart image):
+  #   frontend_host_port = 127.0.0.1:8030
+  #   database           = starrocks_audit_db__
+  #   table              = starrocks_audit_tbl__
+  #   user               = root
+  #   password            = (empty)
+
+  # Install the plugin via SQL:
+  sudo docker exec starrocks-quickstart \
+    mysql -P 9030 -h 127.0.0.1 -u root \
+    -e "INSTALL PLUGIN FROM '/tmp/auditloader.zip';"
+
+  # Verify the plugin is installed:
+  sudo docker exec starrocks-quickstart \
+    mysql -P 9030 -h 127.0.0.1 -u root \
+    -e "SHOW PLUGINS\G"
+
+  # Expected output should show two plugins:
+  #   1. __builtin_AuditLogBuilder  (Builtin)   — Status: INSTALLED
+  #   2. AuditLoader                (Plugin)    — Status: INSTALLED
+
+  # The AuditLoader batches and loads audit logs every 60 seconds by default.
+  # After ~60 seconds, you can query the audit table:
+  #   SELECT * FROM starrocks_audit_db__.starrocks_audit_tbl__
+  #     ORDER BY timestamp DESC LIMIT 10;
+
+────────────────────────────────────────────────────────────────────────────────
+ STEP 5: Speed Up First Partition Creation (Optional)
+────────────────────────────────────────────────────────────────────────────────
+
+  # By default, the dynamic partition scheduler runs every 600 seconds.
+  # To speed up first partition creation, temporarily lower the interval:
+
+  sudo docker exec starrocks-quickstart \
+    mysql -P 9030 -h 127.0.0.1 -u root \
+    -e "ADMIN SET FRONTEND CONFIG ('dynamic_partition_check_interval_seconds' = '5');"
+
+  # Wait ~10 seconds, then verify the partition was created:
+  sudo docker exec starrocks-quickstart \
+    mysql -P 9030 -h 127.0.0.1 -u root \
+    -e "SHOW PARTITIONS FROM starrocks_audit_db__.starrocks_audit_tbl__;"
+
+  # Reset the interval back to default:
+  sudo docker exec starrocks-quickstart \
+    mysql -P 9030 -h 127.0.0.1 -u root \
+    -e "ADMIN SET FRONTEND CONFIG ('dynamic_partition_check_interval_seconds' = '600');"
+
+────────────────────────────────────────────────────────────────────────────────
+ STEP 6: Enable Query History on the Frontend Web UI
+────────────────────────────────────────────────────────────────────────────────
+
+  # The "Finished Queries" page (http://<ip>:8030/query) requires TWO settings:
+
+  # 6a. enable_profile = true
+  #     This powers the /query web page via ProfileManager.
+  #     Without it, the "Finished Queries" table will always be empty.
+
+  sudo docker exec starrocks-quickstart \
+    mysql -P 9030 -h 127.0.0.1 -u root \
+    -e "SET GLOBAL enable_profile = true;"
+
+  # 6b. enable_collect_query_detail_info = true
+  #     This powers the /api/query_detail JSON API.
+
+  sudo docker exec starrocks-quickstart \
+    mysql -P 9030 -h 127.0.0.1 -u root \
+    -e "ADMIN SET FRONTEND CONFIG ('enable_collect_query_detail_info' = 'true');"
+
+  # 6c. Persist both settings in fe.conf so they survive container restarts:
+
+  sudo docker exec starrocks-quickstart bash -c \
+    "echo 'enable_collect_query_detail_info = true' >> /data/deploy/starrocks/fe/conf/fe.conf"
+
+  sudo docker exec starrocks-quickstart bash -c \
+    "echo 'enable_profile = true' >> /data/deploy/starrocks/fe/conf/fe.conf"
+
+────────────────────────────────────────────────────────────────────────────────
+ STEP 7: Create dbt User, Database, and Grant Full Privileges
+────────────────────────────────────────────────────────────────────────────────
+
+  # Connect as root:
+  mysql -h <EC2_PUBLIC_IP> -P 9030 -u root
+
+  # --- 7a. Create the dbt user ---
+
+  CREATE USER 'dbt'@'%' IDENTIFIED BY 'A_Very_Strong_Password';
+
+  # --- 7b. Create the analytics database ---
+
+  CREATE DATABASE IF NOT EXISTS analytics;
+
+  # --- 7c. Grant privileges ---
+  #
+  # IMPORTANT: StarRocks separates privileges at the database, table, view,
+  # and materialized view levels. A single "GRANT ALL ON DATABASE" is NOT
+  # enough for dbt to run seeds, models, and views. During our setup we hit
+  # the following errors and resolved them with incremental grants:
+  #
+  #   ERROR 1: "Table 'raw_customers' already exists" on dbt seed --full-refresh
+  #            -> dbt user lacked DROP on tables
+  #
+  #   ERROR 2: "Access denied; you need the INSERT privilege on TABLE ..."
+  #            -> GRANT ALL ON DATABASE only covers database-level ops,
+  #               not table-level INSERT
+  #
+  #   ERROR 3: "Access denied; you need the DROP privilege on VIEW ..."
+  #            -> Views have a separate privilege namespace in StarRocks
+  #
+  # The COMPLETE set of grants needed for dbt to work properly:
+
+  GRANT ALL PRIVILEGES ON DATABASE analytics TO 'dbt'@'%';
+  GRANT ALL PRIVILEGES ON ALL TABLES IN DATABASE analytics TO 'dbt'@'%';
+  GRANT ALL PRIVILEGES ON ALL VIEWS IN DATABASE analytics TO 'dbt'@'%';
+  GRANT ALL PRIVILEGES ON ALL MATERIALIZED VIEWS IN DATABASE analytics TO 'dbt'@'%';
+
+  # --- 7d. Grant SELECT on the audit table (optional, for query monitoring) ---
+
+  GRANT SELECT ON starrocks_audit_db__.starrocks_audit_tbl__ TO 'dbt'@'%';
+
+  # --- 7e. Verify grants ---
+
+  SHOW GRANTS FOR 'dbt';
+
+────────────────────────────────────────────────────────────────────────────────
+ STEP 8: EC2 Security Group & Networking
+────────────────────────────────────────────────────────────────────────────────
+
+  # Ensure the StarRocks Docker container is listening on the EC2 host:
+
+  docker ps
+  # You should see 0.0.0.0:9030->9030/tcp mapped.
+
+  # If not mapped, re-run with:
+  docker run -d --name starrocks \
+    -p 9030:9030 -p 8030:8030 -p 8040:8040 \
+    starrocks/allin1-ubuntu
+
+  # --- Inbound Security Group Rules (minimal set) ---
+  #
+  #   Protocol  Port   Source          Purpose
+  #   ────────  ─────  ──────────────  ──────────────────────────────────
+  #   TCP       9030   0.0.0.0/0       MySQL protocol (dbt queries)
+  #   TCP       8030   0.0.0.0/0       FE Web UI (optional)
+  #   TCP       22     your_ip/32      SSH (keep restricted!)
+  #
+  # NOTE: For production, restrict 9030 to your IP or dbt Cloud IP allowlist.
+
+  # --- Quick connectivity test from your laptop ---
+
+  nc -vz <EC2_PUBLIC_IP> 9030
+
+  # If it fails, check Security Group / NACL rules.
+
+  # --- On the EC2 instance ---
+
+  sudo ss -lntp | grep 9030
+  docker logs --tail=200 starrocks-quickstart
+
+────────────────────────────────────────────────────────────────────────────────
+ STEP 9: Configure dbt Profile for StarRocks
+────────────────────────────────────────────────────────────────────────────────
+
+  # Install the dbt-starrocks adapter (inside a Python venv):
+
+  python3 -m venv .venv
+  source .venv/bin/activate
+  pip install --upgrade pip
+  pip install dbt-starrocks
+
+  # Add the following profile to dbt/profiles.yml:
+  #
+  #   starrocks:
+  #     target: dev
+  #     outputs:
+  #       dev:
+  #         type: starrocks
+  #         host: <EC2_PUBLIC_DNS_OR_IP>
+  #         port: 9030
+  #         schema: analytics
+  #         username: dbt
+  #         password: A_Very_Strong_Password
+
+  # Test the connection:
+  dbt debug --profile starrocks --target dev --profiles-dir .
+
+  # Seed all source tables:
+  dbt seed --profile starrocks --target dev --profiles-dir . --full-refresh
+
+  # Run all models:
+  dbt run --profile starrocks --target dev --profiles-dir .
+
+────────────────────────────────────────────────────────────────────────────────
+ STEP 10: Snowflake vs StarRocks SQL Compatibility (dbt Models)
+────────────────────────────────────────────────────────────────────────────────
+
+  # If your dbt models were originally written for Snowflake, some functions
+  # are NOT compatible with StarRocks. The following were encountered and
+  # fixed using Jinja {% if target.type == 'starrocks' %} conditionals:
+  #
+  # ┌─────────────────────────────────┬──────────────────────────────────────┐
+  # │ Snowflake Syntax                │ StarRocks Equivalent                 │
+  # ├─────────────────────────────────┼──────────────────────────────────────┤
+  # │ to_char(date, 'MMMM')          │ date_format(date, '%M')              │
+  # │ datediff('day', start, end)     │ datediff(end, start)                 │
+  # │ datediff('month', start, end)   │ timestampdiff(MONTH, start, end)     │
+  # └─────────────────────────────────┴──────────────────────────────────────┘
+  #
+  # Models that were fixed:
+  #   - models/marts/core/dim_dates.sql               (to_char -> date_format)
+  #   - models/intermediate/int_customer_rfm.sql       (datediff 3-arg -> 2-arg)
+  #   - models/marts/marketing/marketing_customer_cohorts.sql  (datediff -> timestampdiff)
+  #   - models/marts/operations/ops_customer_lifetime_value.sql (datediff 3-arg -> 2-arg)
+  #
+  # Example Jinja pattern used:
+  #
+  #   {% if target.type == 'starrocks' %}
+  #   datediff(end_date, start_date) as days_diff
+  #   {% else %}
+  #   datediff('day', start_date, end_date) as days_diff
+  #   {% endif %}
+
+────────────────────────────────────────────────────────────────────────────────
+ SECURITY BEST PRACTICES (even in "open" / testing mode)
+────────────────────────────────────────────────────────────────────────────────
+
+  1. Use a strong password for the dbt user (and change root password if
+     applicable).
+
+  2. NEVER open SSH (port 22) to the world — restrict to your IP only.
+
+  3. If 9030 must be open to 0.0.0.0/0 temporarily, tighten it ASAP:
+       - Change SG rule: 9030 from 0.0.0.0/0 -> your_ip/32
+       - Or use a VPN / SSH tunnel / bastion host for private access
+       - Or restrict to dbt Cloud IP allowlist if using hosted dbt
+
+  4. Don't use the root user for application workloads — always create a
+     dedicated user (e.g., dbt) with scoped privileges.
+
+────────────────────────────────────────────────────────────────────────────────
+ SUMMARY OF SETTINGS
+────────────────────────────────────────────────────────────────────────────────
+
+  Setting                            │ Purpose                              │ Value
+  ─────────────────────────────────  │ ───────────────────────────────────  │ ──────
+  enable_profile                     │ /query web page (Finished Queries)   │ true
+  enable_collect_query_detail_info   │ /api/query_detail JSON API           │ true
+  AuditLoader plugin                 │ Persists queries to audit SQL table  │ INSTALLED
+  dbt-starrocks adapter              │ dbt connector for StarRocks          │ v1.11.0
+
+────────────────────────────────────────────────────────────────────────────────
+ GRANT PERMISSIONS SUMMARY (analytics database, dbt user)
+────────────────────────────────────────────────────────────────────────────────
+
+  GRANT ALL PRIVILEGES ON DATABASE analytics TO 'dbt'@'%';
+  GRANT ALL PRIVILEGES ON ALL TABLES IN DATABASE analytics TO 'dbt'@'%';
+  GRANT ALL PRIVILEGES ON ALL VIEWS IN DATABASE analytics TO 'dbt'@'%';
+  GRANT ALL PRIVILEGES ON ALL MATERIALIZED VIEWS IN DATABASE analytics TO 'dbt'@'%';
+  GRANT SELECT ON starrocks_audit_db__.starrocks_audit_tbl__ TO 'dbt'@'%';
+
+────────────────────────────────────────────────────────────────────────────────
+ ACCESS POINTS
+────────────────────────────────────────────────────────────────────────────────
+
+  StarRocks Frontend UI:   http://<EC2_PUBLIC_IP>:8030/
+    - Login with root (HTTP basic auth, no password)
+    - Query history:       http://<EC2_PUBLIC_IP>:8030/query
+
+  MySQL Protocol:          mysql -h <EC2_PUBLIC_IP> -P 9030 -u root
+  dbt User:                mysql -h <EC2_PUBLIC_IP> -P 9030 -u dbt -pA_Very_Strong_Password -D analytics
+
+  Audit Logs via SQL:
+    SELECT queryId, timestamp, user, queryTime, state, LEFT(stmt, 100)
+    FROM starrocks_audit_db__.starrocks_audit_tbl__
+    ORDER BY timestamp DESC LIMIT 20;
+
+────────────────────────────────────────────────────────────────────────────────
+ USEFUL COMMANDS
+────────────────────────────────────────────────────────────────────────────────
+
+  # Check container status
+  sudo docker ps -a --filter "name=starrocks"
+
+  # View FE logs
+  sudo docker exec starrocks-quickstart tail -50 /data/deploy/starrocks/fe/log/fe.log
+
+  # View audit log file (raw)
+  sudo docker exec starrocks-quickstart tail -20 /data/deploy/starrocks/fe/log/fe.audit.log
+
+  # Check installed plugins
+  sudo docker exec starrocks-quickstart \
+    mysql -P 9030 -h 127.0.0.1 -u root -e "SHOW PLUGINS\G"
+
+  # Uninstall AuditLoader plugin (if needed)
+  sudo docker exec starrocks-quickstart \
+    mysql -P 9030 -h 127.0.0.1 -u root -e "UNINSTALL PLUGIN AuditLoader;"
+
+  # Restart the container
+  sudo docker restart starrocks-quickstart
+
+  # Stop and remove the container
+  sudo docker stop starrocks-quickstart
+  sudo docker rm starrocks-quickstart
+
+  # Quick "it doesn't connect" checklist:
+  #   - From laptop:  nc -vz <EC2_PUBLIC_IP> 9030
+  #     (If fails -> Security Group or NACL issue)
+  #   - On EC2:       sudo ss -lntp | grep 9030
+  #                    docker logs --tail=200 starrocks-quickstart
+
+================================================================================
+  End of Setup Guide
+================================================================================

@@ -12,7 +12,11 @@ order_gaps as (
         customer_id,
         order_date,
         lag(order_date) over (partition by customer_id order by order_date) as prev_order_date,
+        {% if target.type == 'starrocks' %}
+        datediff(lag(order_date) over (partition by customer_id order by order_date), order_date) as days_between_orders
+        {% else %}
         datediff('day', lag(order_date) over (partition by customer_id order by order_date), order_date) as days_between_orders
+        {% endif %}
     from orders
 ),
 

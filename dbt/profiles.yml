@@ -29,3 +29,14 @@ snowflake:
       threads: 4
       client_session_keep_alive: false
       query_tag: "dbt_airflow"
+
+starrocks:
+  target: dev
+  outputs:
+    dev:
+      type: starrocks
+      host: 54.85.95.126
+      port: 9030
+      schema: analytics
+      username: dbt
+      password: A_Very_Strong_Password

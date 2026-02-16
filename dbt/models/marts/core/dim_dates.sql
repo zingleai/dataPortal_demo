@@ -9,7 +9,11 @@ final as (
         order_date as date_day,
         extract(year from order_date) as year_number,
         extract(month from order_date) as month_number,
+        {% if target.type == 'starrocks' %}
+        date_format(order_date, '%M') as month_name,
+        {% else %}
         to_char(order_date, 'MMMM') as month_name,
+        {% endif %}
         extract(week from order_date) as week_number,
         dayofweek(order_date) as day_of_week,
         dayname(order_date) as day_name,

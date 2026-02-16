@@ -10,7 +10,11 @@ rfm_calc as (
         lifetime_orders as frequency,
         lifetime_spend as monetary,
         -- Recency: days since last order (relative to max order date)
+        {% if target.type == 'starrocks' %}
+        datediff((select max(last_order_date) from history), last_order_date) as recency_days
+        {% else %}
         datediff('day', last_order_date, (select max(last_order_date) from history)) as recency_days
+        {% endif %}
     from history
 ),
 
