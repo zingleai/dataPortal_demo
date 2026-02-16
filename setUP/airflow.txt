@@ -1,0 +1,179 @@
+================================================================================
+  Airflow (Docker Compose) — Setup Summary
+  Created: 2026-02-16
+================================================================================
+
+This project runs Apache Airflow via Docker Compose using the Astronomer
+Runtime image. All configuration files already exist in the repo.
+
+────────────────────────────────────────────────────────────────────────────────
+ KEY FILES IN THIS REPO
+────────────────────────────────────────────────────────────────────────────────
+
+  Dockerfile              — Custom image built on quay.io/astronomer/astro-runtime:11.20.0
+  docker-compose.yml      — Defines all Airflow services (webserver, scheduler, init, postgres)
+  requirements.txt        — Python deps installed into the image (dbt-snowflake, cosmos, snowflake provider)
+  packages.txt            — OS-level packages (currently empty)
+  dags/                   — DAG files (mounted into container at /usr/local/airflow/dags)
+  dbt/                    — dbt project (mounted at /usr/local/airflow/dbt)
+  plugins/                — Airflow plugins (mounted at /usr/local/airflow/plugins)
+  logs/                   — Airflow logs (mounted at /usr/local/airflow/logs)
+  .env                    — Contains AIRFLOW_UID (should be set to your host UID)
+
+────────────────────────────────────────────────────────────────────────────────
+ CURRENT STACK VERSIONS (running in production)
+────────────────────────────────────────────────────────────────────────────────
+
+  Base image:         quay.io/astronomer/astro-runtime:11.20.0
+  Airflow:            2.9.3+astro.13
+  Python:             3.11.13
+  Executor:           LocalExecutor
+  Metadata DB:        PostgreSQL 13 (postgres:13 image)
+  dbt-core:           1.11.3
+  dbt-snowflake:      1.11.1
+  astronomer-cosmos:  1.13.0
+  Snowflake provider: apache-airflow-providers-snowflake 6.2.2
+
+────────────────────────────────────────────────────────────────────────────────
+ PREREQUISITES
+────────────────────────────────────────────────────────────────────────────────
+
+  1. Docker Engine installed and running
+  2. Docker Compose v1.29+ or Docker Compose V2 (docker compose)
+  3. At least 4 GB RAM available for Docker
+
+────────────────────────────────────────────────────────────────────────────────
+ SETUP ON A NEW MACHINE
+────────────────────────────────────────────────────────────────────────────────
+
+  # 1. Clone the repo
+  git clone <repo-url> && cd dataPortal_demo
+
+  # 2. Set AIRFLOW_UID so mounted volumes are owned by your user (Linux only)
+  echo "AIRFLOW_UID=$(id -u)" > .env
+
+  # 3. Create required directories (if not present)
+  mkdir -p dags dbt logs plugins
+
+  # 4. Build the custom Airflow image
+  docker-compose build
+
+  # 5. Start all services (postgres → airflow-init → webserver + scheduler)
+  docker-compose up -d
+
+  # 6. Watch init logs to confirm DB migration and admin user creation
+  docker-compose logs -f airflow-init
+
+  # 7. Verify all services are running
+  docker-compose ps
+
+────────────────────────────────────────────────────────────────────────────────
+ SERVICES (defined in docker-compose.yml)
+────────────────────────────────────────────────────────────────────────────────
+
+  Service              Purpose                         Port
+  ──────────────────   ─────────────────────────────   ─────────────────────
+  postgres             Airflow metadata database        5432 (internal only)
+  airflow-init         DB migration + create admin      (runs once, exits)
+  airflow-webserver    Airflow UI                       127.0.0.1:8080
+  airflow-scheduler    DAG scheduling and execution     (no exposed port)
+
+────────────────────────────────────────────────────────────────────────────────
+ DEFAULT CREDENTIALS
+────────────────────────────────────────────────────────────────────────────────
+
+  Airflow UI:   http://localhost:8080
+  Username:     airflow
+  Password:     airflow
+  (Created by the airflow-init service — see docker-compose.yml lines 91-97)
+
+  Postgres:
+  User:         airflow
+  Password:     airflow
+  Database:     airflow
+
+────────────────────────────────────────────────────────────────────────────────
+ ENVIRONMENT VARIABLES (set in docker-compose.yml → x-airflow-common)
+────────────────────────────────────────────────────────────────────────────────
+
+  Airflow config:
+    AIRFLOW__CORE__EXECUTOR                  = LocalExecutor
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN      = postgresql+psycopg2://airflow:airflow@postgres:5432/airflow
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION = true
+    AIRFLOW__CORE__LOAD_EXAMPLES             = false
+    AIRFLOW__WEBSERVER__BASE_URL             = https://airflow.portal.getzingle.com
+
+  Snowflake credentials (used by DAGs via os.environ fallback):
+    SNOWFLAKE_ACCOUNT, SNOWFLAKE_USER, SNOWFLAKE_PASSWORD,
+    SNOWFLAKE_ROLE, SNOWFLAKE_WAREHOUSE, SNOWFLAKE_DATABASE, SNOWFLAKE_SCHEMA
+
+  NOTE: Update AIRFLOW__WEBSERVER__BASE_URL and Snowflake env vars in
+        docker-compose.yml before deploying to a different machine.
+
+────────────────────────────────────────────────────────────────────────────────
+ VOLUME MOUNTS
+────────────────────────────────────────────────────────────────────────────────
+
+  Host Path       → Container Path               Purpose
+  ./dags          → /usr/local/airflow/dags       DAG files
+  ./dbt           → /usr/local/airflow/dbt        dbt project
+  ./logs          → /usr/local/airflow/logs       Airflow task logs
+  ./plugins       → /usr/local/airflow/plugins    Custom plugins
+  postgres-db-vol → /var/lib/postgresql/data      Metadata DB persistence
+
+────────────────────────────────────────────────────────────────────────────────
+ DAGs INCLUDED
+────────────────────────────────────────────────────────────────────────────────
+
+  dbt_jaffle_shop_dag.py      — BashOperator DAG: seed → run → test
+  cosmos_dbt_jaffle_shop.py   — Cosmos DAG: per-model/per-test tasks
+  _dbt_profiles.py            — Shared helper: generates profiles.yml from env vars
+
+  Both DAGs are schedule=None (manual trigger). They require either:
+    a) Snowflake connection "snowflake_default" in Airflow UI, OR
+    b) SNOWFLAKE_* env vars (already set in docker-compose.yml)
+
+────────────────────────────────────────────────────────────────────────────────
+ COMMON OPERATIONS
+────────────────────────────────────────────────────────────────────────────────
+
+  # Rebuild image after changing Dockerfile or requirements.txt
+  docker-compose build && docker-compose up -d
+
+  # View logs
+  docker-compose logs -f airflow-webserver
+  docker-compose logs -f airflow-scheduler
+
+  # Restart everything
+  docker-compose down && docker-compose up -d
+
+  # Full reset (wipes metadata DB)
+  docker-compose down -v && docker-compose up -d
+
+  # Shell into webserver container
+  docker exec -it dataportal_demo_airflow-webserver_1 bash
+
+  # Run dbt manually inside the container
+  docker exec -it dataportal_demo_airflow-webserver_1 \
+    bash -c "cd /usr/local/airflow/dbt && dbt run --profiles-dir ."
+
+────────────────────────────────────────────────────────────────────────────────
+ TROUBLESHOOTING
+────────────────────────────────────────────────────────────────────────────────
+
+  - "Permission denied" on dags/logs/dbt/plugins:
+      export AIRFLOW_UID=$(id -u) in .env, then re-run docker-compose up
+      Or: sudo chown -R $(whoami):$(id -gn) dags dbt logs plugins
+
+  - airflow-init keeps restarting:
+      Check postgres is healthy: docker-compose logs postgres
+
+  - DAGs not appearing in UI:
+      Check scheduler logs, ensure dags/ folder has .py files and no syntax errors
+
+  - Cosmos DAG import errors:
+      Rebuild image: docker-compose build (ensures astronomer-cosmos is installed)
+
+================================================================================
+  End of Setup Summary
+================================================================================
