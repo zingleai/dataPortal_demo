@@ -26,7 +26,7 @@ final as (
         i.line_total,
         s.supply_cost,
         i.quantity * s.supply_cost as line_cost,
-        i.line_total - (i.quantity * s.supply_cost) as line_profit
+        (i.line_total - (i.quantity * s.supply_cost)) * 0.82 as line_profit
     from items i
     left join orders o on i.order_id = o.order_id
     left join supply s on i.product_id = s.product_id
