@@ -1,0 +1,45 @@
+{
+    "path_count": 227,
+    "parsed_path_count": 2,
+    "static_analysis_path_count": 1,
+    "static_analysis_parsed_path_count": 1,
+    "is_partial_parse_enabled": true,
+    "is_static_analysis_enabled": true,
+    "read_files_elapsed": 0.033229011998628266,
+    "load_macros_elapsed": 0.0005710780096706003,
+    "parse_project_elapsed": 0.6157072429923574,
+    "patch_sources_elapsed": 9.772993507795036e-06,
+    "process_manifest_elapsed": 0.0014405660040210932,
+    "load_all_elapsed": 0.9618965900008334,
+    "projects": [
+        {
+            "project_name": "jaffle_shop",
+            "elapsed": 0.6150772330001928,
+            "parsers": [
+                {
+                    "parser": "model",
+                    "elapsed": 0.29695206000178587,
+                    "parsed_path_count": 1
+                },
+                {
+                    "parser": "test",
+                    "elapsed": 0.3180781729897717,
+                    "parsed_path_count": 1
+                }
+            ],
+            "parsed_path_count": 2
+        },
+        {
+            "project_name": "dbt_snowflake",
+            "elapsed": 0,
+            "parsers": [],
+            "parsed_path_count": 0
+        },
+        {
+            "project_name": "dbt",
+            "elapsed": 0,
+            "parsers": [],
+            "parsed_path_count": 0
+        }
+    ]
+}

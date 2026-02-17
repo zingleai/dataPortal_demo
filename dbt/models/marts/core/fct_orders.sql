@@ -27,7 +27,7 @@ final as (
         o.total_payment_amount,
         o.payment_count,
         case
-            when o.total_payment_amount >= 100 then 'Large'
+            when o.total_payment_amount >= 500 then 'Large'
             when o.total_payment_amount >= 20 then 'Medium'
             else 'Small'
         end as order_size_bucket
