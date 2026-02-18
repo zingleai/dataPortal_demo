@@ -1,3 +1,9 @@
+{{
+    config(
+        tags=['compute:duckdb']
+    )
+}}
+
 -- Customer LTV calculations
 with customers as (
     select * from {{ ref('dim_customers') }}
@@ -12,7 +18,7 @@ order_gaps as (
         customer_id,
         order_date,
         lag(order_date) over (partition by customer_id order by order_date) as prev_order_date,
-        datediff('day', lag(order_date) over (partition by customer_id order by order_date), order_date) as days_between_orders
+        {{ cross_db_date_diff('day', 'lag(order_date) over (partition by customer_id order by order_date)', 'order_date') }} as days_between_orders
     from orders
 ),
 
