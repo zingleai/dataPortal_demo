@@ -110,6 +110,7 @@ jobs:
                 \"ImageConfiguration\": {
                   \"Port\": \"8080\",
                   \"RuntimeEnvironmentVariables\": {
+                    \"AIRFLOW__DATABASE__SQL_ALCHEMY_CONN\": \"${{ secrets.AIRFLOW_DB_URL }}\",
                     \"SNOWFLAKE_ACCOUNT\": \"${{ secrets.SNOWFLAKE_ACCOUNT }}\",
                     \"SNOWFLAKE_USER\": \"${{ secrets.SNOWFLAKE_USER }}\",
                     \"SNOWFLAKE_PASSWORD\": \"${{ secrets.SNOWFLAKE_PASSWORD }}\",
@@ -162,6 +163,7 @@ jobs:
                 \"ImageConfiguration\": {
                   \"Port\": \"8080\",
                   \"RuntimeEnvironmentVariables\": {
+                    \"AIRFLOW__DATABASE__SQL_ALCHEMY_CONN\": \"${{ secrets.AIRFLOW_DB_URL }}\",
                     \"SNOWFLAKE_ACCOUNT\": \"${{ secrets.SNOWFLAKE_ACCOUNT }}\",
                     \"SNOWFLAKE_USER\": \"${{ secrets.SNOWFLAKE_USER }}\",
                     \"SNOWFLAKE_PASSWORD\": \"${{ secrets.SNOWFLAKE_PASSWORD }}\",
