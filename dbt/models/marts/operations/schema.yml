@@ -154,7 +154,7 @@ models:
     access: public
 
     config:
-      tags: ["active", "operations", "tier-1"]
+      tags: ["active", "operations", "tier-1", "compute:duckdb"]
       materialized: table
 
     meta:

@@ -24,7 +24,7 @@ models:
       materialized: table
 
       # ── Legacy root-level models ──
-      +tags: ["active"]
+      +tags: ["active", "compute:snowflake"]
       +meta:
         business_unit: "Data Engineering"
         status: "active"
@@ -32,7 +32,7 @@ models:
       # ── Staging layer ──
       staging:
         materialized: view
-        +tags: ["active", "staging"]
+        +tags: ["active", "staging", "compute:snowflake"]
         +meta:
           business_unit: "Data Engineering"
           status: "active"
@@ -40,7 +40,7 @@ models:
       # ── Intermediate layer ──
       intermediate:
         materialized: view
-        +tags: ["active", "intermediate"]
+        +tags: ["active", "intermediate", "compute:snowflake"]
         +meta:
           business_unit: "Data Engineering"
           status: "active"
@@ -50,25 +50,25 @@ models:
         materialized: table
         core:
           materialized: table
-          +tags: ["active", "core", "tier-1"]
+          +tags: ["active", "core", "tier-1", "compute:snowflake"]
           +meta:
             business_unit: "Data Engineering"
             status: "active"
         finance:
           materialized: table
-          +tags: ["active", "finance", "tier-1"]
+          +tags: ["active", "finance", "tier-1", "compute:snowflake"]
           +meta:
             business_unit: "Finance"
             status: "active"
         marketing:
           materialized: table
-          +tags: ["active", "marketing", "tier-2"]
+          +tags: ["active", "marketing", "tier-2", "compute:snowflake"]
           +meta:
             business_unit: "Marketing"
             status: "active"
         operations:
           materialized: table
-          +tags: ["active", "operations", "tier-1"]
+          +tags: ["active", "operations", "tier-1", "compute:snowflake"]
           +meta:
             business_unit: "Operations"
             status: "active"
