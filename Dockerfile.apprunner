@@ -7,10 +7,10 @@ RUN pip install --no-cache-dir -r /tmp/requirements.txt
 
 COPY dbt/ /usr/local/airflow/dbt/
 COPY dags/ /usr/local/airflow/dags/
-COPY plugins/ /usr/local/airflow/plugins/
 
 RUN mkdir -p /usr/local/airflow/dbt/target \
              /usr/local/airflow/dbt/logs \
+             /usr/local/airflow/plugins \
              /usr/local/airflow/airflow-db \
     && chown -R astro:astro /usr/local/airflow/dbt \
                             /usr/local/airflow/dags \
