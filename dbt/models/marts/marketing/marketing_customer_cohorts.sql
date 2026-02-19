@@ -14,7 +14,11 @@ cohort_base as (
         o.order_date,
         o.total_payment_amount,
         -- months since first order
+        {% if target.type == 'starrocks' %}
+        timestampdiff(MONTH, c.first_order_date, o.order_date) as months_since_first
+        {% else %}
         datediff('month', c.first_order_date, o.order_date) as months_since_first
+        {% endif %}
     from customers c
     inner join orders o on c.customer_id = o.customer_id
 ),

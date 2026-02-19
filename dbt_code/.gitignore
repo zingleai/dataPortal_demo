@@ -1,0 +1,7 @@
+
+dbt_modules/
+logs/
+**/.DS_Store
+.env
+__pycache__/
+*.pyc
