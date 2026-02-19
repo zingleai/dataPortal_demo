@@ -1,17 +1,22 @@
 ================================================================================
-  Airflow (Docker Compose) — Setup Summary
-  Created: 2026-02-16
+  Airflow — Setup Summary (Docker Compose + AWS ECS)
+  Created: 2026-02-16 | ECS section: 2026-02-19
 ================================================================================
 
-This project runs Apache Airflow via Docker Compose using the Astronomer
-Runtime image. All configuration files already exist in the repo.
+  Local:  Docker Compose (postgres + webserver + scheduler). Use for development.
+  Production: AWS ECS Fargate + RDS; auto-deploy on push to main via GitHub Actions.
+
+  This project runs Apache Airflow using the Astronomer Runtime image.
+  All configuration files already exist in the repo.
 
 ────────────────────────────────────────────────────────────────────────────────
  KEY FILES IN THIS REPO
 ────────────────────────────────────────────────────────────────────────────────
 
   Dockerfile              — Custom image built on quay.io/astronomer/astro-runtime:11.20.0
+  Dockerfile.apprunner    — Single-container image for ECS (no embedded Postgres; uses external RDS)
   docker-compose.yml      — Defines all Airflow services (webserver, scheduler, init, postgres)
+  entrypoint-apprunner.sh — ECS entrypoint: db migrate, sync-perm, create user, start scheduler + webserver
   requirements.txt        — Python deps installed into the image (dbt-snowflake, cosmos, snowflake provider)
   packages.txt            — OS-level packages (currently empty)
   dags/                   — DAG files (mounted into container at /usr/local/airflow/dags)
@@ -19,6 +24,7 @@ Runtime image. All configuration files already exist in the repo.
   plugins/                — Airflow plugins (mounted at /usr/local/airflow/plugins)
   logs/                   — Airflow logs (mounted at /usr/local/airflow/logs)
   .env                    — Contains AIRFLOW_UID (should be set to your host UID)
+  .github/workflows/deploy-ecs.yml — GitHub Actions: build → push ECR → deploy ECS on push to main
 
 ────────────────────────────────────────────────────────────────────────────────
  CURRENT STACK VERSIONS (running in production)
@@ -173,6 +179,71 @@ Runtime image. All configuration files already exist in the repo.
 
   - Cosmos DAG import errors:
       Rebuild image: docker-compose build (ensures astronomer-cosmos is installed)
+
+────────────────────────────────────────────────────────────────────────────────
+ DEPLOY TO AWS ECS FARGATE (Production)
+────────────────────────────────────────────────────────────────────────────────
+
+  Airflow is deployed on AWS ECS Fargate with external RDS for persistent
+  metadata. dbt code and DAGs are baked into the image; each push to main
+  triggers a new build and deploy. Airflow state (users, connections, DAG
+  history) persists in RDS across deployments.
+
+  Key files:
+    Dockerfile.apprunner    — Image: Astronomer runtime + dbt + dags (no Postgres)
+    entrypoint-apprunner.sh — Starts against external RDS; creates admin user
+    .github/workflows/deploy-ecs.yml — Auto-deploy on push to main
+
+  ECS resources (created once in AWS):
+    Cluster:        dataportal-airflow
+    Service:        airflow
+    Task family:    dataportal-airflow
+    Ephemeral disk: 30 GB (Fargate)
+    CPU / Memory:   2 vCPU, 4 GB
+    ALB:            Public HTTP on port 80 → container 8080
+
+────────────────────────────────────────────────────────────────────────────────
+ HOW TO DEPLOY TO ECS
+────────────────────────────────────────────────────────────────────────────────
+
+  Automatic (recommended):
+    Push or merge to the main branch. GitHub Actions will:
+      1. Build the Docker image from Dockerfile.apprunner
+      2. Push it to ECR (dataportal-airflow)
+      3. Update the ECS task definition with the new image
+      4. Deploy to the ECS service and wait for stability
+
+  Required GitHub Secrets (Settings → Secrets and variables → Actions):
+    AWS_ACCESS_KEY_ID     — AWS access key with ECS/ECR/ELB permissions
+    AWS_SECRET_ACCESS_KEY — AWS secret key
+
+  Airflow/RDS/Snowflake credentials are stored in the ECS task definition
+  and persist across deploys; no need to re-add them.
+
+  Manual deploy (from a machine with AWS CLI and Docker):
+    export AWS_REGION=us-east-1
+    aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin 211125361949.dkr.ecr.us-east-1.amazonaws.com
+    docker build -f Dockerfile.apprunner -t 211125361949.dkr.ecr.us-east-1.amazonaws.com/dataportal-airflow:latest .
+    docker push 211125361949.dkr.ecr.us-east-1.amazonaws.com/dataportal-airflow:latest
+    aws ecs update-service --cluster dataportal-airflow --service airflow --force-new-deployment --region $AWS_REGION
+
+────────────────────────────────────────────────────────────────────────────────
+ ECS — URL AND CREDENTIALS
+────────────────────────────────────────────────────────────────────────────────
+
+  Airflow UI:   http://dataportal-airflow-alb-1633384768.us-east-1.elb.amazonaws.com
+  Username:     airflow
+  Password:     airflow
+
+  Metadata DB:  External RDS PostgreSQL (airflow_data); connection string and
+                Snowflake env vars are in the ECS task definition.
+
+────────────────────────────────────────────────────────────────────────────────
+ ECS — WHAT PERSISTS VS WHAT UPDATES
+────────────────────────────────────────────────────────────────────────────────
+
+  Persists (in RDS):     Users, connections, variables, DAG run history, task logs
+  Updates on each deploy: dbt code, DAG files, requirements (baked into new image)
 
 ================================================================================
   End of Setup Summary
