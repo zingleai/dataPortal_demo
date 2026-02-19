@@ -1,0 +1,187 @@
+name: Deploy Airflow to AWS App Runner
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  AWS_REGION: us-east-1
+  ECR_REPOSITORY: dataportal-airflow
+  APP_RUNNER_SERVICE: dataportal-airflow
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    name: Build, Push to ECR & Deploy to App Runner
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Create ECR repository if it does not exist
+        run: |
+          aws ecr describe-repositories --repository-names "$ECR_REPOSITORY" 2>/dev/null || \
+          aws ecr create-repository \
+            --repository-name "$ECR_REPOSITORY" \
+            --image-scanning-configuration scanOnPush=true \
+            --region "$AWS_REGION"
+
+      - name: Build, tag, and push Docker image to ECR
+        id: build-image
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          docker build -f Dockerfile.apprunner -t "$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" .
+          docker tag "$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" "$ECR_REGISTRY/$ECR_REPOSITORY:latest"
+          docker push "$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG"
+          docker push "$ECR_REGISTRY/$ECR_REPOSITORY:latest"
+          echo "image=$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Check if App Runner service exists
+        id: check-service
+        run: |
+          SERVICE_ARN=$(aws apprunner list-services --query "ServiceSummaryList[?ServiceName=='$APP_RUNNER_SERVICE'].ServiceArn | [0]" --output text 2>/dev/null || echo "None")
+          echo "service_arn=$SERVICE_ARN" >> "$GITHUB_OUTPUT"
+
+      - name: Create App Runner access role for ECR (if needed)
+        id: ecr-role
+        run: |
+          ROLE_NAME="AppRunnerECRAccess-${ECR_REPOSITORY}"
+          ROLE_ARN=$(aws iam get-role --role-name "$ROLE_NAME" --query 'Role.Arn' --output text 2>/dev/null || echo "NONE")
+
+          if [ "$ROLE_ARN" = "NONE" ]; then
+            echo "Creating IAM role for App Runner ECR access..."
+            ROLE_ARN=$(aws iam create-role \
+              --role-name "$ROLE_NAME" \
+              --assume-role-policy-document '{
+                "Version": "2012-10-17",
+                "Statement": [{
+                  "Effect": "Allow",
+                  "Principal": {"Service": "build.apprunner.amazonaws.com"},
+                  "Action": "sts:AssumeRole"
+                }]
+              }' \
+              --query 'Role.Arn' --output text)
+
+            aws iam attach-role-policy \
+              --role-name "$ROLE_NAME" \
+              --policy-arn arn:aws:iam::aws:policy/service-role/AWSAppRunnerServicePolicyForECRAccess
+
+            echo "Waiting for role propagation..."
+            sleep 15
+          fi
+
+          echo "role_arn=$ROLE_ARN" >> "$GITHUB_OUTPUT"
+
+      - name: Create App Runner service
+        if: steps.check-service.outputs.service_arn == 'None'
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          IMAGE_TAG: ${{ github.sha }}
+          ACCESS_ROLE_ARN: ${{ steps.ecr-role.outputs.role_arn }}
+        run: |
+          aws apprunner create-service \
+            --service-name "$APP_RUNNER_SERVICE" \
+            --source-configuration "{
+              \"AuthenticationConfiguration\": {
+                \"AccessRoleArn\": \"$ACCESS_ROLE_ARN\"
+              },
+              \"AutoDeploymentsEnabled\": false,
+              \"ImageRepository\": {
+                \"ImageIdentifier\": \"$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG\",
+                \"ImageRepositoryType\": \"ECR\",
+                \"ImageConfiguration\": {
+                  \"Port\": \"8080\",
+                  \"RuntimeEnvironmentVariables\": {
+                    \"SNOWFLAKE_ACCOUNT\": \"${{ secrets.SNOWFLAKE_ACCOUNT }}\",
+                    \"SNOWFLAKE_USER\": \"${{ secrets.SNOWFLAKE_USER }}\",
+                    \"SNOWFLAKE_PASSWORD\": \"${{ secrets.SNOWFLAKE_PASSWORD }}\",
+                    \"SNOWFLAKE_ROLE\": \"${{ secrets.SNOWFLAKE_ROLE }}\",
+                    \"SNOWFLAKE_WAREHOUSE\": \"${{ secrets.SNOWFLAKE_WAREHOUSE }}\",
+                    \"SNOWFLAKE_DATABASE\": \"${{ secrets.SNOWFLAKE_DATABASE }}\",
+                    \"SNOWFLAKE_SCHEMA\": \"${{ secrets.SNOWFLAKE_SCHEMA }}\",
+                    \"AIRFLOW_ADMIN_USER\": \"${{ secrets.AIRFLOW_ADMIN_USER }}\",
+                    \"AIRFLOW_ADMIN_PASSWORD\": \"${{ secrets.AIRFLOW_ADMIN_PASSWORD }}\"
+                  }
+                }
+              }
+            }" \
+            --instance-configuration "{
+              \"Cpu\": \"1024\",
+              \"Memory\": \"2048\"
+            }" \
+            --health-check-configuration "{
+              \"Protocol\": \"HTTP\",
+              \"Path\": \"/health\",
+              \"Interval\": 10,
+              \"Timeout\": 5,
+              \"HealthyThreshold\": 1,
+              \"UnhealthyThreshold\": 5
+            }"
+
+          echo "Waiting for App Runner service to become RUNNING..."
+          aws apprunner list-services \
+            --query "ServiceSummaryList[?ServiceName=='$APP_RUNNER_SERVICE'].[ServiceUrl,Status]" \
+            --output table
+
+      - name: Update existing App Runner service
+        if: steps.check-service.outputs.service_arn != 'None'
+        env:
+          SERVICE_ARN: ${{ steps.check-service.outputs.service_arn }}
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          IMAGE_TAG: ${{ github.sha }}
+          ACCESS_ROLE_ARN: ${{ steps.ecr-role.outputs.role_arn }}
+        run: |
+          aws apprunner update-service \
+            --service-arn "$SERVICE_ARN" \
+            --source-configuration "{
+              \"AuthenticationConfiguration\": {
+                \"AccessRoleArn\": \"$ACCESS_ROLE_ARN\"
+              },
+              \"AutoDeploymentsEnabled\": false,
+              \"ImageRepository\": {
+                \"ImageIdentifier\": \"$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG\",
+                \"ImageRepositoryType\": \"ECR\",
+                \"ImageConfiguration\": {
+                  \"Port\": \"8080\",
+                  \"RuntimeEnvironmentVariables\": {
+                    \"SNOWFLAKE_ACCOUNT\": \"${{ secrets.SNOWFLAKE_ACCOUNT }}\",
+                    \"SNOWFLAKE_USER\": \"${{ secrets.SNOWFLAKE_USER }}\",
+                    \"SNOWFLAKE_PASSWORD\": \"${{ secrets.SNOWFLAKE_PASSWORD }}\",
+                    \"SNOWFLAKE_ROLE\": \"${{ secrets.SNOWFLAKE_ROLE }}\",
+                    \"SNOWFLAKE_WAREHOUSE\": \"${{ secrets.SNOWFLAKE_WAREHOUSE }}\",
+                    \"SNOWFLAKE_DATABASE\": \"${{ secrets.SNOWFLAKE_DATABASE }}\",
+                    \"SNOWFLAKE_SCHEMA\": \"${{ secrets.SNOWFLAKE_SCHEMA }}\",
+                    \"AIRFLOW_ADMIN_USER\": \"${{ secrets.AIRFLOW_ADMIN_USER }}\",
+                    \"AIRFLOW_ADMIN_PASSWORD\": \"${{ secrets.AIRFLOW_ADMIN_PASSWORD }}\"
+                  }
+                }
+              }
+            }"
+
+          echo "App Runner service update triggered."
+          echo "Service ARN: $SERVICE_ARN"
+
+      - name: Print App Runner service URL
+        run: |
+          SERVICE_URL=$(aws apprunner list-services \
+            --query "ServiceSummaryList[?ServiceName=='$APP_RUNNER_SERVICE'].ServiceUrl | [0]" \
+            --output text)
+          echo "::notice::Airflow is available at: https://$SERVICE_URL"

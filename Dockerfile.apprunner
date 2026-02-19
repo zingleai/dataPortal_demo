@@ -1,0 +1,37 @@
+FROM quay.io/astronomer/astro-runtime:11.20.0
+
+USER root
+
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
+
+COPY dbt/ /usr/local/airflow/dbt/
+COPY dags/ /usr/local/airflow/dags/
+COPY plugins/ /usr/local/airflow/plugins/
+
+RUN mkdir -p /usr/local/airflow/dbt/target \
+             /usr/local/airflow/dbt/logs \
+             /usr/local/airflow/airflow-db \
+    && chown -R astro:astro /usr/local/airflow/dbt \
+                            /usr/local/airflow/dags \
+                            /usr/local/airflow/plugins \
+                            /usr/local/airflow/airflow-db \
+    && chmod -R 775 /usr/local/airflow/dbt
+
+COPY entrypoint-apprunner.sh /usr/local/airflow/entrypoint-apprunner.sh
+RUN chmod +x /usr/local/airflow/entrypoint-apprunner.sh
+
+USER astro
+
+ENV AIRFLOW__CORE__EXECUTOR=SequentialExecutor
+ENV AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=sqlite:////usr/local/airflow/airflow-db/airflow.db
+ENV AIRFLOW__CORE__FERNET_KEY=
+ENV AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION=true
+ENV AIRFLOW__CORE__LOAD_EXAMPLES=false
+ENV AIRFLOW__API__AUTH_BACKENDS=airflow.api.auth.backend.basic_auth,airflow.api.auth.backend.session
+ENV AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK=true
+ENV AIRFLOW__WEBSERVER__WEB_SERVER_PORT=8080
+
+EXPOSE 8080
+
+ENTRYPOINT ["/usr/local/airflow/entrypoint-apprunner.sh"]
