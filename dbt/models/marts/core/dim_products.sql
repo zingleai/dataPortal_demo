@@ -25,7 +25,7 @@ final as (
         r.positive_reviews,
         r.negative_reviews,
         case
-            when r.avg_rating >= 4.5 then 'Excellent'
+            when r.avg_rating >= 4.8 then 'Excellent'
             when r.avg_rating >= 3.5 then 'Good'
             when r.avg_rating >= 2.5 then 'Average'
             else 'Poor'
