@@ -83,9 +83,18 @@ models:
     columns:
       - name: product_id
         description: Unique product identifier — primary key
+        data_type: varchar
         tests:
           - unique
           - not_null
+
+      - name: rating_tier
+        description: >
+          Business-logic classification of product quality derived from avg_rating.
+          Tiers are defined as: Excellent (avg_rating >= 4.5), Good (avg_rating >= 3.5),
+          Average (avg_rating >= 2.5), and Poor (avg_rating < 2.5). Used as the cohort
+          key for rating-based revenue and margin analysis (e.g. finance_excellent_cohort_revenue).
+        data_type: varchar
 
   # ────────────────────────────────────────────
   # dim_dates
