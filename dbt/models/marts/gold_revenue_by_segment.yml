@@ -1,0 +1,17 @@
+version: 2
+models:
+  - name: gold_revenue_by_segment
+    description: Revenue aggregated by customer segment and device type (30-day window)
+    columns:
+      - name: customer_segment
+        description: Customer segmentation category
+        tests:
+          - not_null
+      - name: device_type
+        description: Device type used for the order
+      - name: total_revenue
+        description: Sum of revenue
+        tests:
+          - not_null
+      - name: unique_customers
+        description: Count of distinct customers
