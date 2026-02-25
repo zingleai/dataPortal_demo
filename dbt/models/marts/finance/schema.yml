@@ -173,3 +173,148 @@ models:
       observe_in_airflow: true
       sla_hours: 3
       tier: 2
+
+  # ────────────────────────────────────────────
+  # finance_excellent_rating_revenue
+  # ────────────────────────────────────────────
+  - name: finance_excellent_rating_revenue
+    description: >
+      Revenue breakdown for products belonging to the Excellent rating cohort
+      (avg_rating >= 4.5, rating_tier = 'Excellent'). Built directly on top of
+      dim_products, this model filters to the highest-rated products and surfaces
+      per-product revenue, profit, and margin metrics alongside cohort-level
+      aggregates (cohort_total_revenue, pct_of_cohort_revenue). Intended for
+      finance and product teams to understand the revenue contribution of
+      top-rated products.
+    group: finance_analytics
+    access: public
+
+    config:
+      tags: ["active", "finance", "tier-1"]
+      materialized: table
+
+    meta:
+      maintainer_email: marcus.chen@jaffle-shop.com
+      listeners:
+        - finance-team@jaffle-shop.com
+        - jordan.blake@jaffle-shop.com
+      business_unit: "Finance"
+      model_type: "SQL"
+      schedule: "Daily at 07:00 AM UTC"
+      schedule_cron: "0 7 * * *"
+      status: "active"
+      revised_state: "RENEWED"
+      expiry_date: "2027-06-30"
+      approved: true
+      approved_by: marcus.chen@jaffle-shop.com
+      approved_date: "2024-06-01"
+      observe_in_airflow: true
+      sla_hours: 2
+      tier: 1
+      data_portal_tests:
+        - name: "All rows are Excellent rating tier"
+          type: "accepted_values"
+          sql: "SELECT * FROM {{ model }} WHERE rating_tier != 'Excellent'"
+          expected_result: "0 rows"
+          description: "Every row must belong to the Excellent rating tier. Any other value indicates the upstream rating_tier filter has been violated."
+
+        - name: "Excellent tier products must have avg_rating >= 4.5"
+          type: "business_logic"
+          sql: "SELECT * FROM {{ model }} WHERE avg_rating < 4.5"
+          expected_result: "0 rows"
+          description: "Validates that the Excellent cohort definition (avg_rating >= 4.5) is respected end-to-end from dim_products through this model."
+
+        - name: "No negative product total revenue"
+          type: "data_quality"
+          sql: "SELECT * FROM {{ model }} WHERE product_total_revenue < 0"
+          expected_result: "0 rows"
+          description: "Revenue values must be non-negative. Negative values would indicate data corruption in upstream profitability calculations."
+
+        - name: "pct_of_cohort_revenue must be between 0 and 100"
+          type: "business_logic"
+          sql: "SELECT * FROM {{ model }} WHERE pct_of_cohort_revenue < 0 OR pct_of_cohort_revenue > 100"
+          expected_result: "0 rows"
+          description: "Each product's percentage contribution to cohort revenue must fall within the valid 0–100 range. Values outside this range signal a division or rounding error."
+
+        - name: "All product_ids must exist in dim_products"
+          type: "referential_integrity"
+          sql: "SELECT t.* FROM {{ model }} t LEFT JOIN dim_products p ON t.product_id = p.product_id WHERE p.product_id IS NULL"
+          expected_result: "0 rows"
+          description: "Ensures every product surfaced in this model can be traced back to a valid record in the dim_products dimension table."
+
+    columns:
+      - name: product_id
+        description: Unique product identifier — primary key, inherited from dim_products
+        data_type: varchar
+        tests:
+          - unique
+          - not_null
+
+      - name: product_name
+        description: Human-readable product name as defined in the product catalogue
+        data_type: varchar
+        tests:
+          - not_null
+
+      - name: product_category
+        description: High-level product category used for grouping and reporting (e.g. Electronics, Apparel)
+        data_type: varchar
+        tests:
+          - not_null
+
+      - name: unit_price
+        description: Listed selling price per unit of the product, in USD
+        data_type: float
+
+      - name: avg_rating
+        description: >
+          Average customer review rating for the product (0.0 – 5.0 scale).
+          All rows in this model have avg_rating >= 4.5, corresponding to the Excellent tier.
+        data_type: float
+
+      - name: review_count
+        description: Total number of customer reviews submitted for the product
+        data_type: integer
+
+      - name: rating_tier
+        description: >
+          Rating cohort classification derived from avg_rating. In this model the value
+          is always 'Excellent' (avg_rating >= 4.5). Possible values across dim_products
+          are Excellent / Good / Average / Poor.
+        data_type: varchar
+
+      - name: total_units_sold
+        description: Cumulative number of units sold across all orders for the product
+        data_type: integer
+
+      - name: product_total_revenue
+        description: >
+          Cumulative gross revenue generated by the product (unit_price × total_units_sold),
+          sourced from int_product_profitability via dim_products. Denominated in USD.
+        data_type: float
+
+      - name: product_gross_profit
+        description: Gross profit for the product after subtracting supply costs from total revenue, in USD
+        data_type: float
+
+      - name: unit_margin
+        description: Per-unit gross profit (unit_price minus supply_cost), in USD
+        data_type: float
+
+      - name: margin_pct
+        description: Gross margin expressed as a percentage of unit_price ((unit_margin / unit_price) * 100)
+        data_type: float
+
+      - name: cohort_total_revenue
+        description: >
+          Sum of product_total_revenue across ALL products in the Excellent rating cohort.
+          This is a window-function aggregate — the same value appears on every row and
+          represents the full revenue attributable to the Excellent tier.
+        data_type: float
+
+      - name: pct_of_cohort_revenue
+        description: >
+          Each product's share of the Excellent cohort's total revenue, expressed as a
+          percentage (product_total_revenue / cohort_total_revenue * 100), rounded to
+          two decimal places. Sums to 100 across all rows in the model.
+        data_type: float
